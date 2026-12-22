@@ -390,6 +390,25 @@ export default function BlogPage({ view, selectedPostId, onBack, onNavigateToPos
                             </p>
                         </div>
 
+                        {/* Start here: first three guides, shown only when nothing is filtered */}
+                        {selectedCategory === 'All' && !searchQuery && (
+                            <section aria-label="Start here" style={{ marginBottom: '48px' }}>
+                                <h2 style={{ fontSize: '14px', fontWeight: 800, color: '#4f46e5', letterSpacing: '0.08em', margin: '0 0 16px' }}>START HERE</h2>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+                                    {BLOG_POSTS.slice(0, 3).map(post => (
+                                        <button key={post.id} onClick={() => onNavigateToPost(post.id)} style={{
+                                            textAlign: 'left', cursor: 'pointer', background: 'white',
+                                            border: '1px solid #e2e8f0', borderLeft: `4px solid ${post.accent}`,
+                                            borderRadius: '14px', padding: '18px 20px', fontFamily: 'inherit',
+                                        }}>
+                                            <span style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: post.accent, marginBottom: '6px' }}>{post.category.toUpperCase()}</span>
+                                            <span style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#0f172a', lineHeight: 1.4 }}>{post.title}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
                         {/* Search and Filters */}
                         <div style={{
                             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
