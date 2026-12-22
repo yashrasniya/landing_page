@@ -358,7 +358,7 @@ export default function PricingPage({ onBack }) {
                                     }}
                                     onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'}
                                     >
-                                        {plan.is_current ? 'Current Plan' : (isPro ? 'Get Started' : 'Start for Free')}
+                                        {plan.code === 'free' ? 'Create free account' : 'Get Started'}
                                     </button>
                                 </div>
 
