@@ -258,7 +258,7 @@ export default function CompanyForm() {
                     </div>
 
                     <h2 style={{ fontSize: '26px', fontWeight: 900, color: 'white', letterSpacing: '-0.8px', textAlign: 'center', marginBottom: '10px' }}>
-                        <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span>
+                        <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span>
                     </h2>
                     <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.75)', textAlign: 'center', lineHeight: 1.7, maxWidth: '260px', marginBottom: '36px' }}>
                         Set up your company profile to start creating professional invoices.
@@ -323,7 +323,7 @@ export default function CompanyForm() {
                                         <img src={orvineLogo} style={{ width: '90%', height: '90%', objectFit: 'contain' }} alt="" />
                                     </div>
                                     <span style={{ fontSize: '15px', fontWeight: 800, background: 'linear-gradient(135deg, #4f46e5, #7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                                        <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span>
+                                        <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span>
                                     </span>
                                 </div>
                             )}

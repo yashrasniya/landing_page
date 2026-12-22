@@ -41,7 +41,7 @@ const Loader = () => {
                 margin: 0, fontSize: '14px', fontWeight: 600,
                 color: '#64748b', letterSpacing: '0.2px',
             }}>
-                Loading<span style={{ fontFamily: "'JetBrains Mono', monospace" }}> Invoice Orvine</span>…
+                Loading<span style={{ fontFamily: "'JetBrains Mono', monospace" }}> Orvine Invoice</span>…
             </p>
         </div>
     );

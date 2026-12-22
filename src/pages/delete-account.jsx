@@ -15,8 +15,8 @@ const DeleteAccount = ({ onBack }) => {
 
     return (
         <>
-            <title>Delete Your Account - Invoice Orvine</title>
-            <meta name="description" content="How to delete your Invoice Orvine account and data." />
+            <title>Delete Your Account - Orvine Invoice</title>
+            <meta name="description" content="How to delete your Orvine Invoice account and data." />
             <link rel="canonical" href="https://invoice.orvine.in/delete-account/" />
             <div style={{ fontFamily: "'Times New Roman', Times, serif", background: '#f8fafc', minHeight: '100vh', overflowX: 'hidden' }}>
                 <header style={{ background: 'white', padding: '0 24px', borderBottom: '1px solid #f1f5f9' }}>
@@ -35,7 +35,7 @@ const DeleteAccount = ({ onBack }) => {
                                 background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                                 letterSpacing: '-0.5px',
-                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></span>
+                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></span>
                         </div>
                         <button onClick={onBack} style={{
                             fontSize: '14px', fontWeight: 600, color: '#64748b', background: 'transparent',
@@ -73,7 +73,7 @@ const DeleteAccount = ({ onBack }) => {
                             <p style={p}>
                                 If you uninstalled the app or can't sign in, email{' '}
                                 <a href={`mailto:${CONTACT_EMAIL}?subject=Delete%20my%20Invoice%20Orvine%20account`} style={{ color: '#4f46e5', fontWeight: 600 }}>{CONTACT_EMAIL}</a>{' '}
-                                from the email address on your account, with the subject "Delete my Invoice Orvine account". We may ask you to confirm it is you, and we will reply within 7 days.
+                                from the email address on your account, with the subject "Delete my Orvine Invoice account". We may ask you to confirm it is you, and we will reply within 7 days.
                             </p>
                         </section>
                         <section style={{ marginBottom: '40px' }}>
@@ -102,7 +102,7 @@ const DeleteAccount = ({ onBack }) => {
                 </main>
 
                 <footer style={{ background: '#0f172a', padding: '32px 24px', textAlign: 'center', marginTop: '64px' }}>
-                    <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>© {new Date().getFullYear()} Invoice Orvine. All rights reserved.</p>
+                    <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>© {new Date().getFullYear()} Orvine Invoice. All rights reserved.</p>
                 </footer>
             </div>
         </>

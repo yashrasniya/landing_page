@@ -169,10 +169,10 @@ function SignUp() {
         </div>
 
         <h2 style={{ fontSize: '28px', fontWeight: 900, color: 'white', letterSpacing: '-0.8px', textAlign: 'center', marginBottom: '10px' }}>
-          <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span>
+          <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span>
         </h2>
         <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.75)', textAlign: 'center', lineHeight: 1.7, maxWidth: '280px', marginBottom: '36px' }}>
-          Join hundreds of businesses managing their billing smarter.
+          Manage your billing smarter.
         </p>
 
         {/* Steps */}
@@ -232,7 +232,7 @@ function SignUp() {
                 <img src={orvineLogo} style={{ width: '90%', height: '90%', objectFit: 'contain' }} alt="" />
               </div>
               <span style={{ fontSize: '15px', fontWeight: 800, background: 'linear-gradient(135deg, #4f46e5, #7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span>
+                <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span>
               </span>
             </div>
             <h2 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.6px', marginBottom: '4px' }}>
