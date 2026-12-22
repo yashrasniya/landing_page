@@ -1,0 +1,69 @@
+{
+  "id": "purchase-invoice-vs-sales-invoice",
+  "title": "Purchase Invoice vs Sales Invoice: What Every Business Owner Should Know",
+  "subtitle": "Two documents, opposite directions, and one of them is quietly costing you money if you are not recording it.",
+  "metaTitle": "Purchase Invoice vs Sales Invoice: Key Differences Explained",
+  "metaDescription": "Understand the difference between a purchase invoice and a sales invoice, why recording both matters for Input Tax Credit and margin tracking, and how to keep the two sides reconciled.",
+  "keywords": "purchase invoice vs sales invoice, purchase invoice meaning, sales invoice difference, purchase register, input tax credit",
+  "author": "Orvine Team",
+  "date": "July 30, 2026",
+  "category": "Purchases",
+  "readTime": "7 min read",
+  "accent": "#2563eb",
+  "accentLight": "#eff6ff",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Most business owners can describe a sales invoice without hesitation. Ask about the purchase side and the answer gets vaguer, usually something about a pile of supplier bills in a drawer. That gap is expensive, and it shows up in two places: the tax you overpay and the margins you cannot explain."
+    },
+    {
+      "type": "heading",
+      "text": "The Same Document, Seen From Two Sides"
+    },
+    {
+      "type": "paragraph",
+      "text": "A single transaction produces one document that both parties record differently. When you sell goods, you issue a sales invoice and record revenue. The buyer receives that exact document and records it as a purchase invoice against their expenses. Nothing about the paper changes. Only the direction does."
+    },
+    {
+      "type": "paragraph",
+      "text": "So a purchase invoice is simply a bill you have received from a supplier for something your business bought, whether that is raw material, stock for resale, or a service like accounting or transport."
+    },
+    {
+      "type": "heading",
+      "text": "Why the Purchase Side Is the One People Neglect"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sales invoices get recorded because the money is owed to you and you will chase it. Purchase invoices arrive already paid, or payable to someone who will chase you, so recording them feels optional. It is not. Under GST, the tax you paid on business purchases can generally be set off against the tax you collected on sales through Input Tax Credit. Every unrecorded supplier bill is credit you have simply chosen not to claim."
+    },
+    {
+      "type": "blockquote",
+      "text": "An unrecorded purchase invoice is not a missing piece of paper. It is tax you have already paid and will not get back."
+    },
+    {
+      "type": "heading",
+      "text": "What a Purchase Register Actually Gives You"
+    },
+    {
+      "type": "paragraph",
+      "text": "Recording purchases in the same system as your sales produces three things you cannot get from sales data alone. You get true gross margin, because you finally know what the goods cost. You get supplier history, so you can see who raised prices and when. And you get a purchase register that makes reconciliation at filing time a lookup rather than an excavation."
+    },
+    {
+      "type": "heading",
+      "text": "Matching the Two Sides"
+    },
+    {
+      "type": "paragraph",
+      "text": "Reconciliation means confirming that the credit you are claiming matches what your suppliers actually reported. Discrepancies usually come from a small set of causes: the supplier filed late, someone typed a GSTIN incorrectly, or an invoice was recorded in the wrong period. Checking monthly keeps these small. Checking annually turns them into a project."
+    },
+    {
+      "type": "heading",
+      "text": "Practical Starting Point"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you are not recording purchases at all today, do not attempt to backfill a year of bills. Start with the current month, record every supplier invoice as it arrives, and let the register build forward. Three months of clean data is more useful than a year of half-remembered entries."
+    }
+  ],
+  "pinned": true
+}
