@@ -1,0 +1,53 @@
+{
+  "id": "inventory-management-guide",
+  "title": "How to Keep Your Inventory Clean and Accurate",
+  "subtitle": "Avoid stockouts and overstocking by applying these proven inventory management strategies.",
+  "author": "Orvine Operations",
+  "date": "June 28, 2026",
+  "category": "Inventory",
+  "readTime": "7 min read",
+  "accent": "#0891b2",
+  "accentLight": "#ecfeff",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Inventory is one of a business’s most valuable assets. But poor stock management can quickly tie up your capital, lead to wasted products, or cause missed sales opportunities. Knowing exactly what you have in stock at any given moment is critical for efficient business growth."
+    },
+    {
+      "type": "heading",
+      "text": "1. Implement a First-In, First-Out (FIFO) System"
+    },
+    {
+      "type": "paragraph",
+      "text": "If you sell physical goods, FIFO is essential. It ensures that older stock is sold before newer stock, which is especially important for perishable items or products that can degrade over time. It keeps your inventory fresh and reduces waste."
+    },
+    {
+      "type": "heading",
+      "text": "2. Conduct Regular Audits"
+    },
+    {
+      "type": "paragraph",
+      "text": "Even with the best inventory software, physical counts are necessary. Schedule regular audits—whether it's a full annual inventory count or weekly \"cycle counting\" of specific high-value items—to identify discrepancies early."
+    },
+    {
+      "type": "heading",
+      "text": "3. Track Supplier Performance"
+    },
+    {
+      "type": "paragraph",
+      "text": "An unreliable supplier can ruin your inventory planning. Track metrics like order lead times, shipping accuracy, and item quality. Maintain relationships with backup suppliers so you are never left empty-handed."
+    },
+    {
+      "type": "blockquote",
+      "text": "Maintaining a clean inventory is about balancing the cost of storing items with the risk of running out when demand spikes."
+    },
+    {
+      "type": "heading",
+      "text": "4. Integrate Billing and Stock Tracking"
+    },
+    {
+      "type": "paragraph",
+      "text": "When you generate an invoice, your stock counts should update automatically. Linking your billing software with your product catalog ensures real-time accuracy and prevents you from selling items that are out of stock."
+    }
+  ]
+}

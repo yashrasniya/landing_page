@@ -1,0 +1,88 @@
+{
+  "id": "sales-report-metrics-to-track",
+  "title": "7 Numbers in Your Sales Report That Actually Predict Growth",
+  "subtitle": "Revenue tells you what already happened. These figures tell you what is about to.",
+  "metaTitle": "7 Sales Report Metrics Small Businesses Should Track",
+  "metaDescription": "The sales report metrics that matter beyond total revenue: gross margin, customer concentration, repeat rate, average invoice value, days to payment, and more.",
+  "keywords": "sales report metrics, small business kpis, gross margin tracking, average invoice value, sales analytics",
+  "author": "Yash Rasniya",
+  "date": "July 18, 2026",
+  "category": "Reports",
+  "readTime": "8 min read",
+  "accent": "#4f46e5",
+  "accentLight": "#eef2ff",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Most owners open their sales report, look at the revenue total, compare it to last month, and close it. That number is real, but it is entirely backward-looking, and it hides almost everything that determines whether the next quarter goes well. Here are seven figures that carry more signal."
+    },
+    {
+      "type": "heading",
+      "text": "1. Gross Margin, Not Revenue"
+    },
+    {
+      "type": "paragraph",
+      "text": "Revenue growth with shrinking margin is a business getting busier and poorer at the same time. Track what is left after the cost of the goods you sold, as a percentage, month over month. A falling percentage during a rising revenue month is the single most useful early warning a small business gets, and it requires that you record purchases properly."
+    },
+    {
+      "type": "heading",
+      "text": "2. Customer Concentration"
+    },
+    {
+      "type": "paragraph",
+      "text": "Work out what share of the last quarter came from your largest customer, and from your top five. If one client is a third of your revenue, you do not have a business with a big client, you have a business with a single point of failure. Nothing about the number is wrong; not knowing it is."
+    },
+    {
+      "type": "heading",
+      "text": "3. Repeat Purchase Rate"
+    },
+    {
+      "type": "paragraph",
+      "text": "What proportion of the customers you billed this month had bought from you before? Selling to an existing customer costs a fraction of finding a new one, so a falling repeat rate means your acquisition costs are about to rise whether or not your revenue has moved yet."
+    },
+    {
+      "type": "blockquote",
+      "text": "Revenue is a scoreboard. Margin, concentration and repeat rate are the things that decide what the score will be next quarter."
+    },
+    {
+      "type": "heading",
+      "text": "4. Average Invoice Value"
+    },
+    {
+      "type": "paragraph",
+      "text": "Total revenue divided by number of invoices. Watching this alongside invoice count separates two very different months that look identical on the top line: more customers buying the same amount, versus the same customers buying more. The strategies for continuing each are opposites."
+    },
+    {
+      "type": "heading",
+      "text": "5. Days to Payment"
+    },
+    {
+      "type": "paragraph",
+      "text": "The average gap between issuing an invoice and receiving the money. This is your cash flow expressed as a single number. A business can be profitable on paper and still fail because this figure crept from twenty days to fifty while nobody was measuring it."
+    },
+    {
+      "type": "heading",
+      "text": "6. Share of Revenue Overdue"
+    },
+    {
+      "type": "paragraph",
+      "text": "Of everything you have billed, what percentage is currently past its due date? Rising overdue share usually shows up a month or two before genuine collection trouble, which gives you time to tighten terms while the relationship is still comfortable."
+    },
+    {
+      "type": "heading",
+      "text": "7. Top Products by Margin, Not Volume"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your best-selling item and your most profitable item are frequently not the same thing, and businesses routinely promote the wrong one. Rank your catalogue by total margin contributed rather than units moved, and the answer often reorders the list entirely."
+    },
+    {
+      "type": "heading",
+      "text": "How Often to Look"
+    },
+    {
+      "type": "paragraph",
+      "text": "Monthly is right for all seven. Weekly invites overreaction to noise, and quarterly is too late to change anything. Put them on one page, look at the direction of travel rather than the absolute value, and act on the trends that persist for two months or more."
+    }
+  ]
+}

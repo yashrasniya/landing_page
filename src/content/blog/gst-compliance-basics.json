@@ -1,0 +1,53 @@
+{
+  "id": "gst-compliance-basics",
+  "title": "Demystifying GST Compliance & Tax Invoicing",
+  "subtitle": "A simple guide to understanding GST tax rules, sales registers, and invoice requirements.",
+  "author": "Orvine Team",
+  "date": "May 15, 2026",
+  "category": "Taxes",
+  "readTime": "6 min read",
+  "accent": "#059669",
+  "accentLight": "#ecfdf5",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Tax compliance is often a source of anxiety for business owners. With GST regulations updating regularly, ensuring that your invoices are compliant is vital to avoid penalties and ensure your customers can claim Input Tax Credit (ITC)."
+    },
+    {
+      "type": "heading",
+      "text": "1. What Makes a Tax Invoice Compliant?"
+    },
+    {
+      "type": "paragraph",
+      "text": "A valid GST tax invoice must include specific details. These include: name, address, and GSTIN of both the supplier and recipient, a unique consecutive invoice number, the date of issue, HSN codes for goods or SAC codes for services, and a detailed tax breakdown (CGST, SGST, IGST)."
+    },
+    {
+      "type": "heading",
+      "text": "2. The Importance of HSN/SAC Codes"
+    },
+    {
+      "type": "paragraph",
+      "text": "HSN (Harmonized System of Nomenclature) and SAC (Services Accounting Code) classify goods and services for tax purposes. Listing correct codes is mandatory and ensures that the appropriate tax rate is applied automatically."
+    },
+    {
+      "type": "heading",
+      "text": "3. Maintain Organized Sales and Purchase Registers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your sales and purchase registers record all transactions. Keep them updated monthly. Having organized registers makes it simple to file GSTR-1 and GSTR-3B filings, and simplifies reconciliation during tax audits."
+    },
+    {
+      "type": "blockquote",
+      "text": "Compliance isn't a chore if you build it directly into your daily sales workflow. Let your invoicing software handle the tax logic."
+    },
+    {
+      "type": "heading",
+      "text": "4. Automate Tax Calculations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Calculating taxes manually is prone to rounding errors and mistakes. Good invoicing software handles CGST/SGST/IGST divisions based on state tax rules, ensuring every invoice is error-free and legally compliant."
+    }
+  ]
+}

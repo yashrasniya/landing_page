@@ -1,0 +1,77 @@
+{
+  "id": "send-invoices-on-whatsapp",
+  "title": "How to Send Invoices on WhatsApp Without Losing Track of Them",
+  "subtitle": "WhatsApp is where your customers already reply. Here is how to bill through it without turning your chat list into an accounts department.",
+  "metaTitle": "How to Send Invoices on WhatsApp | Orvine Invoice",
+  "metaDescription": "A practical guide to sending invoices on WhatsApp: what to send, how to keep a record of every bill, and how to follow up on payments without chasing chat threads.",
+  "keywords": "send invoice on whatsapp, whatsapp invoice, whatsapp business invoicing, share invoice pdf whatsapp",
+  "author": "Yash Rasniya",
+  "date": "August 4, 2026",
+  "category": "Invoicing",
+  "readTime": "6 min read",
+  "accent": "#7c3aed",
+  "accentLight": "#f5f3ff",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Email invoices get buried. WhatsApp messages get read. For most small businesses in India, that single difference is why a bill sent over WhatsApp gets paid days faster than the same bill sent to an inbox nobody checks."
+    },
+    {
+      "type": "paragraph",
+      "text": "The problem is what happens next. Once you start billing through chat, your payment records live scattered across dozens of conversations, and by the end of the quarter nobody can say which invoices actually went out. Here is how to get the speed without the mess."
+    },
+    {
+      "type": "heading",
+      "text": "1. Send a PDF, Not a Screenshot"
+    },
+    {
+      "type": "paragraph",
+      "text": "A screenshot of an invoice is not an invoice. It cannot be forwarded to an accountant cleanly, it compresses badly on the recipient's phone, and it carries none of the document metadata a buyer needs for their own records. Always attach a proper PDF, named something a human can find later, such as INV-2026-0142-AcmeTextiles.pdf."
+    },
+    {
+      "type": "heading",
+      "text": "2. Put the Three Things That Matter in the Message Itself"
+    },
+    {
+      "type": "paragraph",
+      "text": "Your customer should not have to open the attachment to know what you want. The chat message should state the amount due, the due date, and how to pay. The PDF is the record; the message is the request. Keeping them separate is what turns a document into a payment."
+    },
+    {
+      "type": "heading",
+      "text": "3. Use a Business Number, Not Your Personal One"
+    },
+    {
+      "type": "paragraph",
+      "text": "Billing from a personal number blurs the line between your work and your life, and it makes handing the account to a colleague nearly impossible. A WhatsApp Business number gives you a catalogue, away messages, and labels for organising chats by payment status. If you are not ready to set one up, a shared business sending number is a reasonable starting point."
+    },
+    {
+      "type": "blockquote",
+      "text": "The point of billing over WhatsApp is not that it is casual. It is that it is fast. Everything else about the invoice should stay exactly as formal as it always was."
+    },
+    {
+      "type": "heading",
+      "text": "4. Record the Send, Not Just the Sale"
+    },
+    {
+      "type": "paragraph",
+      "text": "This is the step most businesses skip. Every invoice you send over chat needs a corresponding entry in your billing system, marked as sent, with a date. Otherwise your only record of the transaction is a chat thread that any phone change can erase. If your invoicing software can send to WhatsApp directly, the record is created for you and the two never drift apart."
+    },
+    {
+      "type": "heading",
+      "text": "5. Follow Up on a Schedule, Not on a Feeling"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chat makes chasing payment feel personal, so most owners delay it. Take the decision out of the moment: a short reminder three days before the due date, one on the day, and one a week after. Because you are working from a list of unpaid invoices rather than scrolling your chats, nobody gets messaged twice and nobody gets forgotten."
+    },
+    {
+      "type": "heading",
+      "text": "A Note on Consent"
+    },
+    {
+      "type": "paragraph",
+      "text": "Send invoices over WhatsApp to customers who have agreed to receive them there. Unsolicited business messaging irritates recipients and can get a number restricted. Asking once, at the point of sale, is enough."
+    }
+  ],
+  "pinned": true
+}
