@@ -586,10 +586,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                     .hero-buttons { flex-direction: column !important; width: 100%; gap: 12px !important; }
                     .hero-buttons button { width: 100%; justify-content: center; }
                     .mock-dashboard { margin-top: 40px !important; }
-                    .mock-side { display: none !important; }
-                    .mock-body { padding: 16px !important; }
-                    .mock-stat { padding: 10px !important; }
-                    .mock-stat > div:last-child { font-size: 16px !important; }
                   }
                   @media (max-width: 960px) {
                     .desktop-nav { display: none !important; }
@@ -683,66 +679,12 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#fbbf24' }} />
                             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#34d399' }} />
                             <div style={{ flex: 1, margin: '0 16px', background: '#e2e8f0', borderRadius: '6px', height: '24px', display: 'flex', alignItems: 'center', paddingLeft: '10px' }}>
-                                <span>  <span style={{ fontSize: '12px', color: '#94a3b8' }}>invoice.orvine.in/dashboard</span></span>
+                                <span>  <span style={{ fontSize: '12px', color: '#94a3b8' }}>invoice.orvine.in/app</span></span>
                             </div>
                         </div>
-                        {/* Mock dashboard content */}
-                        <div className="mock-body" style={{ padding: '32px', background: '#f8fafc', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-                            {/* Sidebar */}
-                            <div className="mock-side" style={{ width: '160px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                                {['Dashboard', 'New Invoice', 'Templates', 'Inventory', 'Customers', 'Reports'].map((item, i) => (
-                                    <div key={i} style={{
-                                        padding: '9px 14px', borderRadius: '9px', fontSize: '13px', fontWeight: 500,
-                                        background: i === 0 ? '#eef2ff' : 'transparent',
-                                        color: i === 0 ? '#4f46e5' : '#94a3b8',
-                                        display: 'flex', alignItems: 'center', gap: '8px',
-                                    }}>
-                                        <span style={{ fontSize: '15px' }}>
-                                            {['🏠', '📄', '🎨', '📦', '👥', '📊'][i]}
-                                        </span>
-                                        {item}
-                                    </div>
-                                ))}
-                            </div>
-                            {/* Main area */}
-                            <div style={{ flex: 1, minWidth: '200px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                {/* Stats row */}
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
-                                    {[
-                                        { label: 'Revenue', value: '₹84,200', color: '#4f46e5', bg: '#eef2ff' },
-                                        { label: 'Invoices', value: '142', color: '#7c3aed', bg: '#f5f3ff' },
-                                        { label: 'Customers', value: '38', color: '#059669', bg: '#ecfdf5' },
-                                    ].map((s, i) => (
-                                        <div key={i} className="mock-stat" style={{ background: 'white', borderRadius: '12px', padding: '14px', border: '1px solid #f1f5f9' }}>
-                                            <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '4px' }}>{s.label}</div>
-                                            <div style={{ fontSize: '20px', fontWeight: 800, color: s.color }}>{s.value}</div>
-                                        </div>
-                                    ))}
-                                </div>
-                                {/* Invoice table mock */}
-                                <div style={{ background: 'white', borderRadius: '12px', padding: '16px', border: '1px solid #f1f5f9' }}>
-                                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#1e293b', marginBottom: '12px' }}>Recent Invoices</div>
-                                    {[
-                                        { name: 'Blue Kite Stationers', amount: '₹12,400', status: 'Paid' },
-                                        { name: 'Meera Textile Co.', amount: '₹8,750', status: 'Pending' },
-                                        { name: 'Yash Enterprises', amount: '₹23,100', status: 'Paid' },
-                                    ].map((row, i) => (
-                                        <div key={i} style={{
-                                            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                                            padding: '8px 0', borderTop: i > 0 ? '1px solid #f1f5f9' : 'none',
-                                        }}>
-                                            <span style={{ fontSize: '12px', color: '#475569' }}>{row.name}</span>
-                                            <span style={{ fontSize: '12px', fontWeight: 600, color: '#1e293b' }}>{row.amount}</span>
-                                            <span style={{
-                                                fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: '99px',
-                                                background: row.status === 'Paid' ? '#ecfdf5' : '#fffbeb',
-                                                color: row.status === 'Paid' ? '#059669' : '#d97706',
-                                            }}>{row.status}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
+                        {/* Real screenshot of the app's dashboard (sample data) */}
+                        <img src="/hero_dashboard.webp" alt="Orvine Invoice dashboard showing sales, outstanding payments and recent invoices"
+                            width="1600" height="1000" style={{ display: 'block', width: '100%', height: 'auto' }} />
                     </div>
                 </div>
             </section >
