@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import orvineLogo from '../assets/orvine_logo.svg';
 
-const LAST_UPDATED = '18 October 2026';
+const LAST_UPDATED = '22 December 2026';
 const CONTACT_EMAIL = 'yashrasniya3@gmail.com';
 
 const SECTIONS = [
@@ -73,6 +73,7 @@ const SECTIONS = [
             'Expo, for delivering push notifications to the app.',
             'Razorpay, for subscription payments.',
             'Meta (WhatsApp Business Platform), when you use WhatsApp to send invoices. The recipient\u2019s number and the message content are passed to WhatsApp.',
+            'Umami, for website visit statistics on our public website.',
             'Our hosting and email providers, who store data and send email on our behalf.',
         ],
         after: 'Within your company, other members can see the business data their role allows. We may also disclose data if required by law or to protect the rights, safety or property of our users or the Service. If our business is ever sold or merged, your data may transfer to the new owner under this policy.',
@@ -111,7 +112,10 @@ const SECTIONS = [
     },
     {
         title: 'Cookies and Website Data',
-        body: ['Our website and web app use only the cookies and local storage needed to keep you signed in and remember basic settings. We do not use advertising cookies.'],
+        body: [
+            'Our website and web app use only the cookies and local storage needed to keep you signed in and remember basic settings. We do not use advertising cookies.',
+            'On our public website (invoice.orvine.in) we use Umami, a privacy-focused analytics service, to count visits and see which pages and buttons people use. Umami does not use cookies, and we do not use it to identify you or build a profile about you. It records technical details such as the pages you open, your browser and device type, your approximate location (such as the country) and the site you came from. We do not collect this information if your browser sends a "Do Not Track" signal.',
+        ],
     },
     {
         title: 'Where Your Data Is Processed',
