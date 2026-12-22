@@ -185,7 +185,7 @@ export default function PricingPage({ onBack }) {
 
     return (
         <>
-<title>Pricing - Invoice Orvine</title>
+<title>Pricing - Orvine Invoice</title>
             <meta name="description" content="Simple, transparent pricing for your business." />
             <link rel="canonical" href="https://invoice.orvine.in/pricing/" />
         <div style={{ 
@@ -233,7 +233,7 @@ export default function PricingPage({ onBack }) {
                                 background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                                 letterSpacing: '-0.5px',
-                            }}> <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></span>
+                            }}> <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></span>
                         </div>
                     </div>
                 </div>
