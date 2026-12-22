@@ -94,7 +94,7 @@ function Login() {
                 <h1 style={{
                     fontSize: '32px', fontWeight: 900, color: 'white',
                     letterSpacing: '-1px', textAlign: 'center', marginBottom: '12px',
-                }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></h1>
+                }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></h1>
                 <p style={{
                     fontSize: '16px', color: 'rgba(255,255,255,0.75)',
                     textAlign: 'center', lineHeight: 1.7, maxWidth: '300px',
@@ -172,7 +172,7 @@ function Login() {
                                 fontSize: '16px', fontWeight: 800,
                                 background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></span>
+                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></span>
                         </div>
 
                         <h2 style={{

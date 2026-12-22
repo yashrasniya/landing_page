@@ -6,6 +6,7 @@ import { LandingPage } from './pages/landing.jsx';
 import PrivacyPolicy from './pages/privacy.jsx';
 import TermsOfService from './pages/terms.jsx';
 import DeleteAccount from './pages/delete-account.jsx';
+import ContactPage from './pages/contact.jsx';
 import Loader from './Loader.jsx';
 
 const BlogPage = React.lazy(() => import('./pages/blog.jsx'));
@@ -33,6 +34,8 @@ function BlogWrapper() {
       onBack={() => navigate('/')}
       onNavigateToPost={(id) => navigate(`/blog/${id}`)}
       onNavigateToBlog={() => navigate('/blog')}
+      onViewPricing={() => navigate('/pricing')}
+      onViewContact={() => navigate('/contact')}
     />
   );
 }
@@ -49,11 +52,13 @@ function AppContent() {
             onViewTerms={() => navigate('/terms')}
             onViewBlog={() => navigate('/blog')} 
             onViewPricing={() => navigate('/pricing')}
+            onViewContact={() => navigate('/contact')}
           />
         } />
         <Route path="/blog" element={<BlogWrapper />} />
         <Route path="/blog/:postId" element={<BlogWrapper />} />
         <Route path="/pricing" element={<PricingPage onBack={() => navigate('/')} />} />
+        <Route path="/contact" element={<ContactPage onBack={() => navigate('/')} />} />
         <Route path="/privacy" element={<PrivacyPolicy onBack={() => navigate('/')} />} />
         <Route path="/terms" element={<TermsOfService onBack={() => navigate('/')} />} />
         <Route path="/delete-account" element={<DeleteAccount onBack={() => navigate('/')} />} />

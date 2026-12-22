@@ -8,7 +8,7 @@ const SECTIONS = [
     {
         title: '1. Acceptance of Terms',
         body: [
-            'These Terms of Service ("Terms") govern your use of Invoice Orvine, including the website at invoice.orvine.in, the web app and the Orvine Invoice mobile app (together, the "Service"). By creating an account or using the Service you agree to these Terms. If you do not agree, please do not use the Service.',
+            'These Terms of Service ("Terms") govern your use of Orvine Invoice, including the website at invoice.orvine.in, the web app and the Orvine Invoice mobile app (together, the "Service"). By creating an account or using the Service you agree to these Terms. If you do not agree, please do not use the Service.',
             'If you use the Service on behalf of a business, you confirm that you are authorised to accept these Terms for that business.',
         ],
     },
@@ -24,7 +24,7 @@ const SECTIONS = [
     {
         title: '3. What the Service Does',
         body: [
-            'Invoice Orvine helps you create GST invoices and bills, manage customers, vendors and inventory, and view reports. Invoices and reports are generated from the information you enter.',
+            'Orvine Invoice helps you create GST invoices and bills, manage customers, vendors and inventory, and view reports. Invoices and reports are generated from the information you enter.',
             'The Service is a tool to help you with billing. It does not provide legal, tax or accounting advice. You are responsible for the accuracy of your invoices, GST numbers, rates and filings, and for complying with the tax and other laws that apply to your business.',
         ],
     },
@@ -74,7 +74,7 @@ const SECTIONS = [
     {
         title: '10. Disclaimer and Limit of Liability',
         body: [
-            'The Service is provided "as is" and "as available". To the fullest extent permitted by law, Invoice Orvine is not liable for indirect or consequential loss, loss of profit or data, or penalties arising from tax filings, and our total liability for any claim is limited to the amount you paid us for the Service in the 12 months before the claim.',
+            'The Service is provided "as is" and "as available". To the fullest extent permitted by law, Orvine Invoice is not liable for indirect or consequential loss, loss of profit or data, or penalties arising from tax filings, and our total liability for any claim is limited to the amount you paid us for the Service in the 12 months before the claim.',
         ],
     },
     {
@@ -100,8 +100,8 @@ const TermsOfService = ({ onBack }) => {
 
     return (
         <>
-            <title>Terms of Service - Invoice Orvine</title>
-            <meta name="description" content="Terms of service for using Invoice Orvine." />
+            <title>Terms of Service - Orvine Invoice</title>
+            <meta name="description" content="Terms of service for using Orvine Invoice." />
             <link rel="canonical" href="https://invoice.orvine.in/terms/" />
             <div style={{ fontFamily: "'Times New Roman', Times, serif", background: '#f8fafc', minHeight: '100vh', overflowX: 'hidden' }}>
                 <header style={{ background: 'white', padding: '0 24px', borderBottom: '1px solid #f1f5f9' }}>
@@ -120,7 +120,7 @@ const TermsOfService = ({ onBack }) => {
                                 background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                                 letterSpacing: '-0.5px',
-                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></span>
+                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></span>
                         </div>
                         <button onClick={onBack} style={{
                             fontSize: '14px', fontWeight: 600, color: '#64748b', background: 'transparent',
@@ -166,7 +166,7 @@ const TermsOfService = ({ onBack }) => {
                 </main>
 
                 <footer style={{ background: '#0f172a', padding: '32px 24px', textAlign: 'center', marginTop: '64px' }}>
-                    <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>© {new Date().getFullYear()} Invoice Orvine. All rights reserved.</p>
+                    <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>© {new Date().getFullYear()} Orvine Invoice. All rights reserved.</p>
                 </footer>
             </div>
         </>

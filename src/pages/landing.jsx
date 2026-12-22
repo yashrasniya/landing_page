@@ -3,6 +3,8 @@ import {
     FileText, Package, Receipt, ScanLine, MessageCircle,
     Share2, Palette, BarChart3, Download, Code2,
 } from 'lucide-react';
+import PublicMenu from '../comonant/PublicMenu';
+import { HAS_CONTACT } from '../contact';
 import orvineLogo from "../assets/orvine_logo.svg"
 
 
@@ -53,12 +55,11 @@ const FEATURES = [
         title: 'Use Pre-Built Templates',
         subtitle: 'Professional designs, ready in seconds',
         description:
-            'Pick from a rich library of professionally designed invoice templates — from freelancer-friendly to corporate polished. Simply select, fill in, and send.',
+            'Start from a ready-made invoice template, including retail and jewellery layouts. Simply select, fill in, and send.',
         bullets: [
-            '12+ ready-to-use templates',
-            'Categorized by business type',
+            '6 ready-made templates',
+            'Retail, jewellery & tax invoice layouts',
             'One-click apply & customize',
-            'Regularly updated gallery',
         ],
         img: '/feature_prebuilt_templates.webp',
         accent: '#7c3aed',
@@ -190,7 +191,7 @@ const PLATFORM_FEATURES = [
     },
     {
         code: 'api_access', name: 'API Access', plan: 'Enterprise', Icon: Code2,
-        blurb: 'Wire Invoice Orvine into your own systems with a clean, documented REST API.',
+        blurb: 'Wire Orvine Invoice into your own systems with a clean, documented REST API.',
     },
 ];
 
@@ -199,14 +200,6 @@ const PLAN_TAG = {
     Pro: { bg: '#eef2ff', fg: '#4f46e5' },
     Enterprise: { bg: '#f5f3ff', fg: '#7c3aed' },
 };
-
-/* ─── Stats ─── */
-const STATS = [
-    { value: '10K+', label: 'Invoices Created' },
-    { value: '500+', label: 'Happy Businesses' },
-    { value: '12+', label: 'Ready Templates' },
-    { value: '99%', label: 'Uptime Guarantee' },
-];
 
 /* ─── Hero floating badges ─── */
 const HeroBadge = ({ style, children }) => (
@@ -425,15 +418,10 @@ function CapabilityGrid({ onViewPricing }) {
 }
 
 /* ─── Main Landing Page ─── */
-function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) {
+function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, onViewContact }) {
     const [scrolled, setScrolled] = useState(false);
     const [heroRef, heroVisible] = useFadeIn();
-    const [statsRef, statsVisible] = useFadeIn();
 
-    const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
-    const [submitted, setSubmitted] = useState(false);
-    const [email, setEmail] = useState('');
-    const [error, setError] = useState('');
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
@@ -443,14 +431,14 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
 
     return (
         <div style={{ fontFamily: "'Inter', 'Segoe UI', sans-serif", background: '#f8fafc', minHeight: '100vh', overflowX: 'hidden' }}>
-            <title>Invoice Orvine - Smart Billing & Inventory Management Software</title>
+            <title>Orvine Invoice - Smart Billing & Inventory Management Software</title>
             <meta name="description" content="Create stunning invoices, manage your inventory, track customers, and get detailed sales reports — all from one beautiful dashboard." />
             <link rel="canonical" href="https://invoice.orvine.in/" />
             <meta property="og:type" content="website" />
-            <meta property="og:title" content="Invoice Orvine - Smart Invoicing & Stock Tracking" />
+            <meta property="og:title" content="Orvine Invoice - Smart Invoicing & Stock Tracking" />
             <meta property="og:description" content="Generate beautiful customized invoices, monitor real-time stock levels, keep client logs, and export monthly sales analytics." />
             <meta property="og:url" content="https://invoice.orvine.in/" />
-            <meta name="twitter:title" content="Invoice Orvine - Billing Software for Modern Businesses" />
+            <meta name="twitter:title" content="Orvine Invoice - Billing Software for Modern Businesses" />
             <meta name="twitter:description" content="Create invoices with custom layout components, automate stock quantity updates, and generate monthly tax breakdowns instantly." />
 
             {/* ── Google Font ── */}
@@ -486,13 +474,13 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                             background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                             letterSpacing: '-0.5px',
-                        }}> <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></span>
+                        }}> <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></span>
                     </div>
 
                     {/* Nav links */}
                     <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         {['template-builder', 'inventory', 'reports'].map(id => (
-                            <a key={id} className="desktop-only" href={`#${id}`} style={{
+                            <a key={id} className="desktop-nav" href={`#${id}`} style={{
                                 fontSize: '14px', fontWeight: 500, color: '#64748b',
                                 textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
                                 transition: 'color 0.2s, background 0.2s',
@@ -503,7 +491,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                                 {id === 'template-builder' ? 'Templates' : id === 'inventory' ? 'Inventory' : 'Reports'}
                             </a>
                         ))}
-                        <a className="desktop-only" href="/pricing" onClick={(e) => { e.preventDefault(); onViewPricing(); }} style={{
+                        <a className="desktop-nav" href="/pricing" onClick={(e) => { e.preventDefault(); onViewPricing(); }} style={{
                             fontSize: '14px', fontWeight: 500, color: '#64748b',
                             textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
                             cursor: 'pointer', transition: 'color 0.2s, background 0.2s',
@@ -511,7 +499,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                             onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
                             onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
                         >Pricing</a>
-                        <a className="desktop-only" href="/blog" onClick={(e) => { e.preventDefault(); onViewBlog(); }} style={{
+                        <a className="desktop-nav" href="/blog" onClick={(e) => { e.preventDefault(); onViewBlog(); }} style={{
                             fontSize: '14px', fontWeight: 500, color: '#64748b',
                             textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
                             cursor: 'pointer', transition: 'color 0.2s, background 0.2s',
@@ -519,7 +507,10 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                             onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
                             onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
                         >Blog</a>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
+                        {HAS_CONTACT && (
+                            <a className="desktop-nav" onClick={onViewContact} style={{ fontSize: '14px', fontWeight: 500, color: '#64748b', padding: '6px 12px', cursor: 'pointer' }}>Contact</a>
+                        )}
+                        <button className="desktop-nav" onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
                             fontSize: '14px', fontWeight: 600, color: '#4f46e5',
                             background: 'transparent', border: 'none', cursor: 'pointer',
                             padding: '8px 14px', borderRadius: '8px',
@@ -528,7 +519,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                             onMouseEnter={e => e.currentTarget.style.background = '#eef2ff'}
                             onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                         >Log In</button>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
+                        <button className="header-cta" data-umami-event="signup-click" onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
                             fontSize: '14px', fontWeight: 700, color: 'white',
                             background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                             border: 'none', cursor: 'pointer',
@@ -539,6 +530,13 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                             onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(79,70,229,0.45)'; }}
                             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(79,70,229,0.35)'; }}
                         >Get Started →</button>
+                        <PublicMenu items={[
+                            { label: 'Pricing', onClick: onViewPricing },
+                            { label: 'Blog', onClick: onViewBlog },
+                            { label: 'Templates', onClick: () => document.getElementById('template-builder')?.scrollIntoView({ behavior: 'smooth' }) },
+                            ...(HAS_CONTACT ? [{ label: 'Contact', onClick: onViewContact }] : []),
+                            { label: 'Log In', onClick: () => { window.location.href = 'https://invoice.orvine.in/app/login'; } },
+                        ]} />
                     </nav>
                 </div>
             </header>
@@ -598,12 +596,20 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                     .hero-badge { display: none !important; }
                     .feature-row { flex-direction: column !important; text-align: center; }
                     .feature-row ul { align-items: center; }
-                    .stat-grid { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
                     .desktop-only { display: none !important; }
-                    .header-logo-text { display: none !important; }
+                    .header-logo-text { font-size: 15px !important; white-space: nowrap; }
+                    .header-cta { padding: 8px 10px !important; font-size: 13px !important; white-space: nowrap; }
+                    header { padding: 0 14px !important; }
                     .hero-buttons { flex-direction: column !important; width: 100%; gap: 12px !important; }
                     .hero-buttons button { width: 100%; justify-content: center; }
-                    .mock-dashboard { transform: scale(0.65) !important; margin-left: -15% !important; margin-right: -15% !important; margin-top: -10px !important; }
+                    .mock-dashboard { margin-top: 40px !important; }
+                    .mock-side { display: none !important; }
+                    .mock-body { padding: 16px !important; }
+                    .mock-stat { padding: 10px !important; }
+                    .mock-stat > div:last-child { font-size: 16px !important; }
+                  }
+                  @media (max-width: 960px) {
+                    .desktop-nav { display: none !important; }
                   }
                 `}</style>
 
@@ -649,7 +655,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                     </p>
 
                     <div className="hero-buttons" style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
+                        <button data-umami-event="signup-click" onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
                             padding: '15px 34px', fontSize: '16px', fontWeight: 700,
                             color: 'white', background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                             border: 'none', borderRadius: '14px', cursor: 'pointer',
@@ -694,13 +700,13 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#fbbf24' }} />
                             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#34d399' }} />
                             <div style={{ flex: 1, margin: '0 16px', background: '#e2e8f0', borderRadius: '6px', height: '24px', display: 'flex', alignItems: 'center', paddingLeft: '10px' }}>
-                                <span>  <span style={{ fontSize: '12px', color: '#94a3b8' }}>invoice.orvine</span>.com/dashboard</span>
+                                <span>  <span style={{ fontSize: '12px', color: '#94a3b8' }}>invoice.orvine.in/dashboard</span></span>
                             </div>
                         </div>
                         {/* Mock dashboard content */}
-                        <div style={{ padding: '32px', background: '#f8fafc', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
+                        <div className="mock-body" style={{ padding: '32px', background: '#f8fafc', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
                             {/* Sidebar */}
-                            <div style={{ width: '160px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            <div className="mock-side" style={{ width: '160px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                                 {['Dashboard', 'New Invoice', 'Templates', 'Inventory', 'Customers', 'Reports'].map((item, i) => (
                                     <div key={i} style={{
                                         padding: '9px 14px', borderRadius: '9px', fontSize: '13px', fontWeight: 500,
@@ -724,7 +730,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                                         { label: 'Invoices', value: '142', color: '#7c3aed', bg: '#f5f3ff' },
                                         { label: 'Customers', value: '38', color: '#059669', bg: '#ecfdf5' },
                                     ].map((s, i) => (
-                                        <div key={i} style={{ background: 'white', borderRadius: '12px', padding: '14px', border: '1px solid #f1f5f9' }}>
+                                        <div key={i} className="mock-stat" style={{ background: 'white', borderRadius: '12px', padding: '14px', border: '1px solid #f1f5f9' }}>
                                             <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '4px' }}>{s.label}</div>
                                             <div style={{ fontSize: '20px', fontWeight: 800, color: s.color }}>{s.value}</div>
                                         </div>
@@ -734,7 +740,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                                 <div style={{ background: 'white', borderRadius: '12px', padding: '16px', border: '1px solid #f1f5f9' }}>
                                     <div style={{ fontSize: '13px', fontWeight: 700, color: '#1e293b', marginBottom: '12px' }}>Recent Invoices</div>
                                     {[
-                                        { name: 'Ravi Sharma', amount: '₹12,400', status: 'Paid' },
+                                        { name: 'Blue Kite Stationers', amount: '₹12,400', status: 'Paid' },
                                         { name: 'Meera Textile Co.', amount: '₹8,750', status: 'Pending' },
                                         { name: 'Yash Enterprises', amount: '₹23,100', status: 'Paid' },
                                     ].map((row, i) => (
@@ -755,30 +761,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                             </div>
                         </div>
                     </div>
-                </div>
-            </section >
-
-            {/* ─────────────── STATS ─────────────── */}
-            < section style={{ background: 'white', borderTop: '1px solid #f1f5f9', borderBottom: '1px solid #f1f5f9' }
-            }>
-                <div ref={statsRef} style={{
-                    maxWidth: '900px', margin: '0 auto', padding: '64px 24px',
-                    display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '32px',
-                    opacity: statsVisible ? 1 : 0,
-                    transform: statsVisible ? 'translateY(0)' : 'translateY(32px)',
-                    transition: 'opacity 0.7s, transform 0.7s',
-                }} className="stat-grid">
-                    {STATS.map((s, i) => (
-                        <div key={i} style={{ textAlign: 'center' }}>
-                            <div style={{
-                                fontSize: 'clamp(28px, 4vw, 44px)', fontWeight: 900,
-                                background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-                                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                                marginBottom: '6px',
-                            }}>{s.value}</div>
-                            <div style={{ fontSize: '14px', color: '#94a3b8', fontWeight: 500 }}>{s.label}</div>
-                        </div>
-                    ))}
                 </div>
             </section >
 
@@ -828,10 +810,10 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                         Ready to transform<br />your billing?
                     </h2>
                     <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.8)', marginBottom: '36px', maxWidth: '460px', margin: '0 auto 36px' }}>
-                        Join hundreds of businesses already using <span style={{ fontFamily: "'JetBrains Mono', monospace" }}> Invoice Orvine</span> to save time and look professional.
+                        Use <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span> to save time and look professional.
                     </p>
                     <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
+                        <button data-umami-event="signup-click" onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
                             padding: '15px 36px', fontSize: '16px', fontWeight: 800,
                             color: '#4f46e5', background: 'white', border: 'none', borderRadius: '14px',
                             cursor: 'pointer', boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
@@ -870,17 +852,19 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                         }}>
                             <img src={orvineLogo} style={{ width: '90%', height: '90%', objectFit: 'contain' }} alt="" />
                         </div>
-                        <span style={{ fontWeight: 700, color: 'white', fontSize: '16px' }}> <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></span>
+                        <span style={{ fontWeight: 700, color: 'white', fontSize: '16px' }}> <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></span>
                     </div>
-                    <p style={{ fontSize: '13px' }}>© {new Date().getFullYear()} Invoice <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine</span>. All rights reserved.</p>
-                    <div style={{ display: 'flex', gap: '20px' }}>
-                        {['Templates', 'Inventory', 'Reports', 'Login', 'Privacy', 'Terms', 'Blog'].map(item => (
+                    <p style={{ fontSize: '13px' }}>© {new Date().getFullYear()} <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span>. All rights reserved.</p>
+                    <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
+                        {['Templates', 'Inventory', 'Reports', 'Pricing', 'Login', 'Privacy', 'Terms', 'Blog', ...(HAS_CONTACT ? ['Contact'] : [])].map(item => (
                             <span key={item} style={{ fontSize: '13px', cursor: 'pointer', transition: 'color 0.2s' }}
                                 onMouseEnter={e => e.currentTarget.style.color = 'white'}
                                 onMouseLeave={e => e.currentTarget.style.color = '#94a3b8'}
                                 onClick={() => {
                                     if (item === 'Privacy') onViewPrivacy();
                                     else if (item === 'Terms') onViewTerms();
+                                    else if (item === 'Pricing') onViewPricing();
+                                    else if (item === 'Contact') onViewContact();
                                     else if (item === 'Blog') onViewBlog();
                                     else if (item === 'Login') window.location.href = 'https://invoice.orvine.in/app/login';
                                     else if (item === 'Templates') document.getElementById('template-builder')?.scrollIntoView({ behavior: 'smooth' });
@@ -893,201 +877,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) 
                 </div>
             </footer>
 
-            {/* ─────────────── WAITLIST MODAL ─────────────── */}
-            {isWaitlistOpen && (
-                <div style={{
-                    position: 'fixed', inset: 0, zIndex: 1000,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    padding: '16px',
-                }}>
-                    {/* Glassmorphic Backdrop */}
-                    <div 
-                        onClick={() => {
-                            setIsWaitlistOpen(false);
-                            setSubmitted(false);
-                            setEmail('');
-                            setError('');
-                        }}
-                        style={{
-                            position: 'absolute', inset: 0,
-                            background: 'rgba(15, 23, 42, 0.4)',
-                            backdropFilter: 'blur(12px)',
-                            animation: 'fadeIn 0.25s ease-out',
-                        }} 
-                    />
-
-                    {/* Modal Content */}
-                    <div style={{
-                        position: 'relative', zIndex: 1001,
-                        background: 'rgba(255, 255, 255, 0.95)',
-                        border: '1px solid rgba(255, 255, 255, 0.8)',
-                        borderRadius: '24px',
-                        boxShadow: '0 24px 64px rgba(15, 23, 42, 0.15)',
-                        width: '100%',
-                        maxWidth: '480px',
-                        padding: '40px 32px',
-                        textAlign: 'center',
-                        animation: 'modalSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                    }}>
-                        {/* Close button */}
-                        <button 
-                            onClick={() => {
-                                setIsWaitlistOpen(false);
-                                setSubmitted(false);
-                                setEmail('');
-                                setError('');
-                            }}
-                            style={{
-                                position: 'absolute', top: '20px', right: '20px',
-                                background: '#f1f5f9', border: 'none', borderRadius: '50%',
-                                width: '32px', height: '32px', display: 'flex',
-                                alignItems: 'center', justifyContent: 'center',
-                                cursor: 'pointer', transition: 'background 0.2s',
-                            }}
-                            onMouseEnter={e => e.currentTarget.style.background = '#e2e8f0'}
-                            onMouseLeave={e => e.currentTarget.style.background = '#f1f5f9'}
-                        >
-                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                                <path d="M1 1l12 12M13 1L1 13" stroke="#475569" strokeWidth="2" strokeLinecap="round" />
-                            </svg>
-                        </button>
-
-                        {!submitted ? (
-                            <>
-                                <div style={{
-                                    width: '56px', height: '56px', borderRadius: '16px',
-                                    background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                    margin: '0 auto 24px',
-                                    boxShadow: '0 8px 20px rgba(79,70,229,0.25)',
-                                }}>
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
-                                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                </div>
-                                <h3 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', marginBottom: '8px', letterSpacing: '-0.5px' }}>
-                                    Join the Waitlist
-                                </h3>
-                                <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.6, marginBottom: '28px' }}>
-                                    Invoice Orvine is currently in private beta. Be the first to know when we open slots for new businesses!
-                                </p>
-                                <form onSubmit={(e) => {
-                                    e.preventDefault();
-                                    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                                        setError('Please enter a valid email address');
-                                        return;
-                                    }
-                                    setError('');
-                                    setSubmitted(true);
-                                }}>
-                                    <div style={{ position: 'relative', marginBottom: '16px' }}>
-                                        <input 
-                                            type="email"
-                                            value={email}
-                                            onChange={(e) => {
-                                                setEmail(e.target.value);
-                                                if (error) setError('');
-                                            }}
-                                            placeholder="Enter your email address"
-                                            style={{
-                                                width: '100%',
-                                                padding: '14px 16px',
-                                                borderRadius: '12px',
-                                                border: error ? '2px solid #ef4444' : '1px solid #cbd5e1',
-                                                fontSize: '15px',
-                                                outline: 'none',
-                                                background: 'white',
-                                                boxSizing: 'border-box',
-                                                transition: 'border-color 0.2s, box-shadow 0.2s',
-                                            }}
-                                            onFocus={e => {
-                                                if (!error) {
-                                                    e.currentTarget.style.borderColor = '#4f46e5';
-                                                    e.currentTarget.style.boxShadow = '0 0 0 4px rgba(79,70,229,0.1)';
-                                                }
-                                            }}
-                                            onBlur={e => {
-                                                if (!error) {
-                                                    e.currentTarget.style.borderColor = '#cbd5e1';
-                                                    e.currentTarget.style.boxShadow = 'none';
-                                                }
-                                            }}
-                                        />
-                                    </div>
-                                    {error && (
-                                        <div style={{ color: '#ef4444', fontSize: '13px', fontWeight: 500, textAlign: 'left', marginBottom: '16px', paddingLeft: '4px' }}>
-                                            {error}
-                                        </div>
-                                    )}
-                                    <button 
-                                        type="submit"
-                                        style={{
-                                            width: '100%',
-                                            padding: '14px',
-                                            borderRadius: '12px',
-                                            border: 'none',
-                                            background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-                                            color: 'white',
-                                            fontWeight: 700,
-                                            fontSize: '15px',
-                                            cursor: 'pointer',
-                                            boxShadow: '0 4px 14px rgba(79,70,229,0.25)',
-                                            transition: 'transform 0.2s, box-shadow 0.2s',
-                                        }}
-                                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-1px)'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(79,70,229,0.35)'; }}
-                                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 14px rgba(79,70,229,0.25)'; }}
-                                    >
-                                        Get Early Access →
-                                    </button>
-                                </form>
-                            </>
-                        ) : (
-                            <div style={{ padding: '16px 0 8px' }}>
-                                <div style={{
-                                    width: '64px', height: '64px', borderRadius: '50%',
-                                    background: '#ecfdf5',
-                                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                    margin: '0 auto 24px',
-                                    animation: 'checkmarkPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
-                                }}>
-                                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                                        <path d="M6 14l6 6 10-10" stroke="#10b981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                </div>
-                                <h3 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', marginBottom: '8px', letterSpacing: '-0.5px' }}>
-                                    You're on the list!
-                                </h3>
-                                <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.6, marginBottom: '24px' }}>
-                                    Thank you for your interest! We've saved <strong style={{ color: '#0f172a' }}>{email}</strong>. We'll send you an invitation as soon as a slot opens up.
-                                </p>
-                                <button 
-                                    onClick={() => {
-                                        setIsWaitlistOpen(false);
-                                        setSubmitted(false);
-                                        setEmail('');
-                                        setError('');
-                                    }}
-                                    style={{
-                                        padding: '10px 24px',
-                                        borderRadius: '10px',
-                                        border: '1px solid #cbd5e1',
-                                        background: 'white',
-                                        color: '#475569',
-                                        fontWeight: 600,
-                                        fontSize: '14px',
-                                        cursor: 'pointer',
-                                        transition: 'background 0.2s',
-                                    }}
-                                    onMouseEnter={e => e.currentTarget.style.background = '#f8fafc'}
-                                    onMouseLeave={e => e.currentTarget.style.background = 'white'}
-                                >
-                                    Close Window
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                </div>
-            )}
         </div >
     );
 }

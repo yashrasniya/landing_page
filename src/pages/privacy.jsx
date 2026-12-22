@@ -8,7 +8,7 @@ const SECTIONS = [
     {
         title: 'Who We Are',
         body: [
-            'Invoice Orvine ("we", "us") provides GST invoicing and billing tools through the website at invoice.orvine.in, the web app, and the Orvine Invoice mobile app (together, the "Service"). This policy explains what personal data we collect, why, who we share it with, and the choices you have. It applies to people who use the Service and to visitors of our website.',
+            'Orvine Invoice ("we", "us") provides GST invoicing and billing tools through the website at invoice.orvine.in, the web app, and the Orvine Invoice mobile app (together, the "Service"). This policy explains what personal data we collect, why, who we share it with, and the choices you have. It applies to people who use the Service and to visitors of our website.',
         ],
     },
     {
@@ -121,7 +121,7 @@ const SECTIONS = [
         title: 'Grievance Officer',
         body: [
             'If you have a complaint about how we handle your personal data, or you want to use any of your rights, contact our Grievance Officer at the email below. We acknowledge complaints within 7 days and aim to resolve them within 30 days. If you are not satisfied with our response, you can complain to the Data Protection Board of India.',
-            'Grievance Officer, Invoice Orvine \u00b7 Email: ' + CONTACT_EMAIL,
+            'Grievance Officer, Orvine Invoice \u00b7 Email: ' + CONTACT_EMAIL,
         ],
     },
     {
@@ -141,8 +141,8 @@ const PrivacyPolicy = ({ onBack }) => {
 
     return (
         <>
-            <title>Privacy Policy - Invoice Orvine</title>
-            <meta name="description" content="How Invoice Orvine collects, uses and protects your personal data." />
+            <title>Privacy Policy - Orvine Invoice</title>
+            <meta name="description" content="How Orvine Invoice collects, uses and protects your personal data." />
             <link rel="canonical" href="https://invoice.orvine.in/privacy/" />
             <div style={{ fontFamily: "'Times New Roman', Times, serif", background: '#f8fafc', minHeight: '100vh', overflowX: 'hidden' }}>
                 <header style={{ background: 'white', padding: '0 24px', borderBottom: '1px solid #f1f5f9' }}>
@@ -161,7 +161,7 @@ const PrivacyPolicy = ({ onBack }) => {
                                 background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                                 WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                                 letterSpacing: '-0.5px',
-                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Invoice Orvine</span></span>
+                            }}><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span></span>
                         </div>
                         <button onClick={onBack} style={{
                             fontSize: '14px', fontWeight: 600, color: '#64748b', background: 'transparent',
@@ -225,7 +225,7 @@ const PrivacyPolicy = ({ onBack }) => {
                 </main>
 
                 <footer style={{ background: '#0f172a', padding: '32px 24px', textAlign: 'center', marginTop: '64px' }}>
-                    <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>© {new Date().getFullYear()} Invoice Orvine. All rights reserved.</p>
+                    <p style={{ fontSize: '14px', color: '#64748b', margin: 0 }}>© {new Date().getFullYear()} Orvine Invoice. All rights reserved.</p>
                 </footer>
             </div>
         </>

@@ -184,7 +184,7 @@ function Navbar() {
                     <div className="logo-icon">
                         <img src={orvineLogo} alt="Orvine Logo" />
                     </div>
-                    {isExpanded && <span className="brand-text">Invoice Orvine</span>}
+                    {isExpanded && <span className="brand-text">Orvine Invoice</span>}
                 </div>
                 <button className="toggle-btn" onClick={() => setIsExpanded(!isExpanded)}>
                     {isExpanded ? <ChevronLeft size={20} /> : <Menu size={20} />}
