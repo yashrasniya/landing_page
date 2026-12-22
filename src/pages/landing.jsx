@@ -479,18 +479,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
 
                     {/* Nav links */}
                     <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        {['template-builder', 'inventory', 'reports'].map(id => (
-                            <a key={id} className="desktop-nav" href={`#${id}`} style={{
-                                fontSize: '14px', fontWeight: 500, color: '#64748b',
-                                textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
-                                transition: 'color 0.2s, background 0.2s',
-                            }}
-                                onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
-                                onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
-                            >
-                                {id === 'template-builder' ? 'Templates' : id === 'inventory' ? 'Inventory' : 'Reports'}
-                            </a>
-                        ))}
                         <a className="desktop-nav" href="/pricing" onClick={(e) => { e.preventDefault(); onViewPricing(); }} style={{
                             fontSize: '14px', fontWeight: 500, color: '#64748b',
                             textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
@@ -507,9 +495,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                             onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
                             onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
                         >Blog</a>
-                        {HAS_CONTACT && (
-                            <a className="desktop-nav" onClick={onViewContact} style={{ fontSize: '14px', fontWeight: 500, color: '#64748b', padding: '6px 12px', cursor: 'pointer' }}>Contact</a>
-                        )}
                         <button className="desktop-nav" onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
                             fontSize: '14px', fontWeight: 600, color: '#4f46e5',
                             background: 'transparent', border: 'none', cursor: 'pointer',
@@ -533,8 +518,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                         <PublicMenu items={[
                             { label: 'Pricing', onClick: onViewPricing },
                             { label: 'Blog', onClick: onViewBlog },
-                            { label: 'Templates', onClick: () => document.getElementById('template-builder')?.scrollIntoView({ behavior: 'smooth' }) },
-                            ...(HAS_CONTACT ? [{ label: 'Contact', onClick: onViewContact }] : []),
                             { label: 'Log In', onClick: () => { window.location.href = 'https://invoice.orvine.in/app/login'; } },
                         ]} />
                     </nav>
