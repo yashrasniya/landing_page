@@ -4,7 +4,7 @@ import {
     Share2, Palette, BarChart3, Download, Code2,
 } from 'lucide-react';
 import PublicMenu from '../comonant/PublicMenu';
-import { HAS_CONTACT } from '../contact';
+import { CONTACT, HAS_CONTACT } from '../contact';
 import orvineLogo from "../assets/orvine_logo.svg"
 
 
@@ -418,6 +418,22 @@ function CapabilityGrid({ onViewPricing }) {
 }
 
 /* ─── Main Landing Page ─── */
+// Answers mirror the Pricing page and the app. If plan limits change, update these too.
+const FAQS = [
+    { q: 'What does the Free plan include?',
+      a: 'Invoicing for up to 50 invoices a month and 2 users, inventory, purchase invoices (20 a month), the template designer, and sending invoices on WhatsApp from our shared number (5 messages a day). The Pricing page has the full list.' },
+    { q: 'Are the invoices GST-ready?',
+      a: 'Invoices carry your GSTIN, HSN/SAC codes and the CGST, SGST and IGST split. GST summaries, GSTR reports and e-way bill support are on the paid plans. Please check the figures with your accountant before you file.' },
+    { q: 'Can I send invoices on WhatsApp?',
+      a: 'Yes. On every plan you can send from our shared number (5 messages a day on Free, 50 on Pro). On Pro and above you can connect your own WhatsApp Business number.' },
+    { q: 'Can I design my own invoice layout?',
+      a: 'Yes. Start from one of 6 ready-made templates (retail, jewellery and tax invoice layouts) or build your own in the template designer, which is included in the Free plan.' },
+    { q: 'Can I take my data out?',
+      a: 'You can download any invoice as a PDF. Exporting invoices, ledgers and reports in bulk is on the Pro plan and above.' },
+    { q: 'Who runs Orvine Invoice?',
+      a: HAS_CONTACT ? `Orvine Invoice is run by ${CONTACT.businessName || 'our team'} in Dehradun, Uttarakhand. Our address, email and WhatsApp number are on the Contact page.` : 'Orvine Invoice is run from Dehradun, Uttarakhand.' },
+];
+
 function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, onViewContact }) {
     const [scrolled, setScrolled] = useState(false);
     const [heroRef, heroVisible] = useFadeIn();
@@ -479,18 +495,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
 
                     {/* Nav links */}
                     <nav style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        {['template-builder', 'inventory', 'reports'].map(id => (
-                            <a key={id} className="desktop-nav" href={`#${id}`} style={{
-                                fontSize: '14px', fontWeight: 500, color: '#64748b',
-                                textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
-                                transition: 'color 0.2s, background 0.2s',
-                            }}
-                                onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
-                                onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
-                            >
-                                {id === 'template-builder' ? 'Templates' : id === 'inventory' ? 'Inventory' : 'Reports'}
-                            </a>
-                        ))}
                         <a className="desktop-nav" href="/pricing" onClick={(e) => { e.preventDefault(); onViewPricing(); }} style={{
                             fontSize: '14px', fontWeight: 500, color: '#64748b',
                             textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
@@ -507,9 +511,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                             onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
                             onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
                         >Blog</a>
-                        {HAS_CONTACT && (
-                            <a className="desktop-nav" onClick={onViewContact} style={{ fontSize: '14px', fontWeight: 500, color: '#64748b', padding: '6px 12px', cursor: 'pointer' }}>Contact</a>
-                        )}
                         <button className="desktop-nav" onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
                             fontSize: '14px', fontWeight: 600, color: '#4f46e5',
                             background: 'transparent', border: 'none', cursor: 'pointer',
@@ -533,8 +534,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                         <PublicMenu items={[
                             { label: 'Pricing', onClick: onViewPricing },
                             { label: 'Blog', onClick: onViewBlog },
-                            { label: 'Templates', onClick: () => document.getElementById('template-builder')?.scrollIntoView({ behavior: 'smooth' }) },
-                            ...(HAS_CONTACT ? [{ label: 'Contact', onClick: onViewContact }] : []),
                             { label: 'Log In', onClick: () => { window.location.href = 'https://invoice.orvine.in/app/login'; } },
                         ]} />
                     </nav>
@@ -569,19 +568,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                     pointerEvents: 'none',
                 }} />
 
-                {/* Floating badges */}
-                <HeroBadge style={{ top: '22%', left: '8%', animationName: 'floatA', animationDuration: '4s', animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out' }}>
-                    <span style={{ fontSize: '18px' }}>📄</span> Invoice Created!
-                </HeroBadge>
-                <HeroBadge style={{ top: '28%', right: '7%', animationName: 'floatB', animationDuration: '4.5s', animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out' }}>
-                    <span style={{ color: '#10b981', fontSize: '16px' }}>↑</span> Revenue +23%
-                </HeroBadge>
-                <HeroBadge style={{ bottom: '22%', left: '6%', animationName: 'floatC', animationDuration: '5s', animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out' }}>
-                    <span style={{ fontSize: '18px' }}>👥</span> 12 New Customers
-                </HeroBadge>
-                <HeroBadge style={{ bottom: '28%', right: '8%', animationName: 'floatA', animationDuration: '3.8s', animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out' }}>
-                    <span style={{ fontSize: '18px' }}>📦</span> Stock Updated
-                </HeroBadge>
 
                 <style>{`
                   @keyframes floatA { 0%,100% { transform: translateY(0px);} 50% { transform: translateY(-12px);} }
@@ -603,10 +589,6 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                     .hero-buttons { flex-direction: column !important; width: 100%; gap: 12px !important; }
                     .hero-buttons button { width: 100%; justify-content: center; }
                     .mock-dashboard { margin-top: 40px !important; }
-                    .mock-side { display: none !important; }
-                    .mock-body { padding: 16px !important; }
-                    .mock-stat { padding: 10px !important; }
-                    .mock-stat > div:last-child { font-size: 16px !important; }
                   }
                   @media (max-width: 960px) {
                     .desktop-nav { display: none !important; }
@@ -631,7 +613,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                             background: '#4f46e5', display: 'inline-block',
                             animation: 'pulse-ring 2s infinite',
                         }} />
-                        Billing Software for Modern Businesses
+                        GST billing for Indian small businesses
                     </div>
 
                     <h1 style={{
@@ -639,19 +621,19 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                         fontWeight: 900, color: '#0f172a', lineHeight: 1.1,
                         letterSpacing: '-2px', marginBottom: '24px',
                     }}>
-                        Smart Billing,{' '}
+                        GST invoices in minutes,{' '}
                         <span style={{
                             background: 'linear-gradient(135deg, #4f46e5, #7c3aed, #2563eb)',
                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                        }}>Zero Hassle</span>
+                        }}>sent on WhatsApp</span>
                     </h1>
 
                     <p style={{
                         fontSize: 'clamp(16px, 2.5vw, 20px)', color: '#64748b',
                         lineHeight: 1.75, marginBottom: '40px', maxWidth: '580px', margin: '0 auto 40px',
                     }}>
-                        Create stunning invoices, manage your inventory, track customers,
-                        and get detailed sales reports — all from one beautiful dashboard.
+                        Make GST-ready invoices, keep track of your stock and customers, and send
+                        bills on WhatsApp. The Free plan covers 50 invoices a month.
                     </p>
 
                     <div className="hero-buttons" style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -666,12 +648,12 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                             onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 12px 32px rgba(79,70,229,0.5)'; }}
                             onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(79,70,229,0.4)'; }}
                         >
-                            Start for Free
+                            Create free account
                             <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                                 <path d="M3 9h12M9 3l6 6-6 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                         </button>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
+                        <button onClick={onViewPricing} style={{
                             padding: '15px 34px', fontSize: '16px', fontWeight: 600,
                             color: '#4f46e5', background: 'white',
                             border: '2px solid #c7d2fe', borderRadius: '14px', cursor: 'pointer',
@@ -679,8 +661,12 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                         }}
                             onMouseEnter={e => { e.currentTarget.style.borderColor = '#4f46e5'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(79,70,229,0.15)'; }}
                             onMouseLeave={e => { e.currentTarget.style.borderColor = '#c7d2fe'; e.currentTarget.style.boxShadow = 'none'; }}
-                        >Log In →</button>
+                        >See pricing →</button>
                     </div>
+                    <p style={{ fontSize: '13px', color: '#64748b', marginTop: '18px' }}>
+                        Free plan: 50 invoices a month, 2 users.
+                        {CONTACT.whatsapp && <> Questions? <a href={`https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}`} style={{ color: '#4f46e5', fontWeight: 600 }}>WhatsApp us</a>.</>}
+                    </p>
                 </div>
 
                 {/* Hero visual — mock invoice */}
@@ -700,66 +686,12 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#fbbf24' }} />
                             <span style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#34d399' }} />
                             <div style={{ flex: 1, margin: '0 16px', background: '#e2e8f0', borderRadius: '6px', height: '24px', display: 'flex', alignItems: 'center', paddingLeft: '10px' }}>
-                                <span>  <span style={{ fontSize: '12px', color: '#94a3b8' }}>invoice.orvine.in/dashboard</span></span>
+                                <span>  <span style={{ fontSize: '12px', color: '#94a3b8' }}>invoice.orvine.in/app</span></span>
                             </div>
                         </div>
-                        {/* Mock dashboard content */}
-                        <div className="mock-body" style={{ padding: '32px', background: '#f8fafc', display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-                            {/* Sidebar */}
-                            <div className="mock-side" style={{ width: '160px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                                {['Dashboard', 'New Invoice', 'Templates', 'Inventory', 'Customers', 'Reports'].map((item, i) => (
-                                    <div key={i} style={{
-                                        padding: '9px 14px', borderRadius: '9px', fontSize: '13px', fontWeight: 500,
-                                        background: i === 0 ? '#eef2ff' : 'transparent',
-                                        color: i === 0 ? '#4f46e5' : '#94a3b8',
-                                        display: 'flex', alignItems: 'center', gap: '8px',
-                                    }}>
-                                        <span style={{ fontSize: '15px' }}>
-                                            {['🏠', '📄', '🎨', '📦', '👥', '📊'][i]}
-                                        </span>
-                                        {item}
-                                    </div>
-                                ))}
-                            </div>
-                            {/* Main area */}
-                            <div style={{ flex: 1, minWidth: '200px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                                {/* Stats row */}
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
-                                    {[
-                                        { label: 'Revenue', value: '₹84,200', color: '#4f46e5', bg: '#eef2ff' },
-                                        { label: 'Invoices', value: '142', color: '#7c3aed', bg: '#f5f3ff' },
-                                        { label: 'Customers', value: '38', color: '#059669', bg: '#ecfdf5' },
-                                    ].map((s, i) => (
-                                        <div key={i} className="mock-stat" style={{ background: 'white', borderRadius: '12px', padding: '14px', border: '1px solid #f1f5f9' }}>
-                                            <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '4px' }}>{s.label}</div>
-                                            <div style={{ fontSize: '20px', fontWeight: 800, color: s.color }}>{s.value}</div>
-                                        </div>
-                                    ))}
-                                </div>
-                                {/* Invoice table mock */}
-                                <div style={{ background: 'white', borderRadius: '12px', padding: '16px', border: '1px solid #f1f5f9' }}>
-                                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#1e293b', marginBottom: '12px' }}>Recent Invoices</div>
-                                    {[
-                                        { name: 'Blue Kite Stationers', amount: '₹12,400', status: 'Paid' },
-                                        { name: 'Meera Textile Co.', amount: '₹8,750', status: 'Pending' },
-                                        { name: 'Yash Enterprises', amount: '₹23,100', status: 'Paid' },
-                                    ].map((row, i) => (
-                                        <div key={i} style={{
-                                            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                                            padding: '8px 0', borderTop: i > 0 ? '1px solid #f1f5f9' : 'none',
-                                        }}>
-                                            <span style={{ fontSize: '12px', color: '#475569' }}>{row.name}</span>
-                                            <span style={{ fontSize: '12px', fontWeight: 600, color: '#1e293b' }}>{row.amount}</span>
-                                            <span style={{
-                                                fontSize: '10px', fontWeight: 700, padding: '2px 8px', borderRadius: '99px',
-                                                background: row.status === 'Paid' ? '#ecfdf5' : '#fffbeb',
-                                                color: row.status === 'Paid' ? '#059669' : '#d97706',
-                                            }}>{row.status}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
+                        {/* Real screenshot of the app's dashboard (sample data) */}
+                        <img src="/hero_dashboard.webp" alt="Orvine Invoice dashboard showing sales, outstanding payments and recent invoices"
+                            width="1600" height="1000" style={{ display: 'block', width: '100%', height: 'auto' }} />
                     </div>
                 </div>
             </section >
@@ -790,6 +722,19 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
             {/* ─────────────── FULL CAPABILITY GRID ─────────────── */}
             <CapabilityGrid onViewPricing={onViewPricing} />
 
+            {/* ─────────────── FAQ ─────────────── */}
+            <section id="faq" style={{ maxWidth: '760px', margin: '0 auto', padding: '20px 24px 90px' }}>
+                <h2 style={{ fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 900, color: '#0f172a', letterSpacing: '-1px', textAlign: 'center', marginBottom: '32px' }}>
+                    Questions, answered
+                </h2>
+                {FAQS.map(({ q, a }) => (
+                    <details key={q} style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '18px 22px', marginBottom: '12px' }}>
+                        <summary style={{ cursor: 'pointer', fontSize: '16px', fontWeight: 700, color: '#0f172a' }}>{q}</summary>
+                        <p style={{ marginTop: '12px', fontSize: '15px', lineHeight: 1.7, color: '#475569' }}>{a}</p>
+                    </details>
+                ))}
+            </section>
+
             {/* ─────────────── CTA BANNER ─────────────── */}
             <section style={{
                 margin: '0 24px 100px',
@@ -807,7 +752,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                 }} />
                 <div style={{ position: 'relative', zIndex: 1 }}>
                     <h2 style={{ fontSize: 'clamp(26px, 5vw, 48px)', fontWeight: 900, color: 'white', marginBottom: '16px', letterSpacing: '-1px' }}>
-                        Ready to transform<br />your billing?
+                        Make your first<br />invoice today.
                     </h2>
                     <p style={{ fontSize: '18px', color: 'rgba(255,255,255,0.8)', marginBottom: '36px', maxWidth: '460px', margin: '0 auto 36px' }}>
                         Use <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span> to save time and look professional.

@@ -1,0 +1,65 @@
+{
+  "id": "ocr-purchase-invoice-data-entry",
+  "title": "Stop Typing Supplier Bills: How OCR Handles Purchase Invoice Data Entry",
+  "subtitle": "Manual data entry is slow, and that is the least of its problems. Here is what changes when a scanner reads the bill instead.",
+  "metaTitle": "OCR for Purchase Invoices: Automate Supplier Bill Data Entry",
+  "metaDescription": "How OCR reads supplier bills and turns them into purchase invoice records automatically, what it gets right, where it still needs a human check, and how to roll it out safely.",
+  "keywords": "ocr invoice data entry, scan purchase invoice, automate supplier bill entry, invoice scanning software",
+  "author": "Orvine Operations",
+  "date": "July 24, 2026",
+  "category": "Purchases",
+  "readTime": "6 min read",
+  "accent": "#d97706",
+  "accentLight": "#fffbeb",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "A supplier bill has perhaps forty fields worth capturing: the vendor, the GSTIN, the date, the invoice number, and then a line item table that might run to thirty rows. Typing that takes a few minutes. Typing two hundred of them a month takes a person."
+    },
+    {
+      "type": "paragraph",
+      "text": "Optical Character Recognition reads the document and extracts those fields for you. The technology is not new, but it has become reliable enough on ordinary phone photographs that it is now worth the setup for businesses far smaller than the ones that adopted it first."
+    },
+    {
+      "type": "heading",
+      "text": "What Actually Happens When You Scan a Bill"
+    },
+    {
+      "type": "paragraph",
+      "text": "The system takes an image or PDF and works through it in stages. It finds the text and its position on the page, then identifies which pieces of text are which fields, using layout cues rather than fixed coordinates. Finally it maps the line items into rows, matching descriptions against your existing product catalogue where it can. What lands in front of you is a draft purchase invoice, filled in and waiting for approval."
+    },
+    {
+      "type": "heading",
+      "text": "The Error Rate Is Not Zero, and That Is Fine"
+    },
+    {
+      "type": "paragraph",
+      "text": "OCR misreads things. Faded thermal paper, handwritten additions in the margin, an unusual multi-page layout, a currency symbol that looks like a digit. The correct mental model is not a machine that replaces the data entry clerk, but one that produces a first draft the clerk corrects."
+    },
+    {
+      "type": "paragraph",
+      "text": "That distinction matters for how you roll it out. Never post scanned invoices straight to your books without review. Keep a confirmation step where a human sees the extracted values next to the original image and approves them."
+    },
+    {
+      "type": "blockquote",
+      "text": "The value of OCR is not that it is always right. It is that checking a filled form takes fifteen seconds and filling an empty one takes four minutes."
+    },
+    {
+      "type": "heading",
+      "text": "What Improves Accuracy Most"
+    },
+    {
+      "type": "paragraph",
+      "text": "Three habits do most of the work. Photograph bills flat and in good light, because skew and shadow cause more errors than any other factor. Keep your supplier list and product catalogue current, so the system has something to match against. And correct mistakes in the system rather than working around them, since consistent vendor formats get recognised more reliably over time."
+    },
+    {
+      "type": "heading",
+      "text": "Where the Time Actually Goes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Businesses that adopt scanning usually expect to save the typing. What they notice instead is that bills get recorded on the day they arrive rather than in a monthly catch-up session. The purchase register stops being a backlog, reconciliation stops being a crisis, and the month-end close moves from a week to an afternoon."
+    }
+  ],
+  "pinned": true
+}

@@ -1,0 +1,61 @@
+{
+  "id": "invoicing-best-practices",
+  "title": "5 Invoicing Best Practices to Get Paid Faster",
+  "subtitle": "Streamline your cash flow and keep your clients happy with these simple billing standards.",
+  "author": "Yash Rasniya",
+  "date": "July 12, 2026",
+  "category": "Invoicing",
+  "readTime": "5 min read",
+  "accent": "#4f46e5",
+  "accentLight": "#eef2ff",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Invoicing is more than just a request for payment. It's a critical touchpoint in your customer's journey and the lifeblood of your cash flow. Yet, many small businesses struggle with delayed payments simply due to formatting, timing, or lack of clarity."
+    },
+    {
+      "type": "heading",
+      "text": "1. Be Clear and Detailed"
+    },
+    {
+      "type": "paragraph",
+      "text": "Ambiguity is the number one cause of payment delays. Ensure your invoice lists every line item clearly, with descriptions, quantities, and individual prices. Instead of writing \"consulting services,\" specify \"Frontend Dev Consulting - 10 hours at ₹1,500/hr.\""
+    },
+    {
+      "type": "heading",
+      "text": "2. Set Explicit Payment Terms"
+    },
+    {
+      "type": "paragraph",
+      "text": "Avoid vague phrases like \"payable upon receipt.\" Instead, set a clear net-due duration (e.g., \"Net 15\" or \"Due by August 1, 2026\"). Providing clear deadlines leaves no room for assumptions."
+    },
+    {
+      "type": "heading",
+      "text": "3. Automate Your Invoicing Process"
+    },
+    {
+      "type": "paragraph",
+      "text": "Sending invoices manually takes time and introduces errors. Using a tool like Orvine Invoice allows you to generate bills from templates in seconds, auto-fill customer details, and track which invoices are pending or paid."
+    },
+    {
+      "type": "blockquote",
+      "text": "Automation is not just about speed; it's about eliminating the human errors that cause invoices to get sent back."
+    },
+    {
+      "type": "heading",
+      "text": "4. Offer Multiple Payment Methods"
+    },
+    {
+      "type": "paragraph",
+      "text": "Make it as easy as possible for your customer to pay you. Offer options like bank transfers, UPI, credit cards, or digital wallets. The fewer steps required to pay, the faster the funds will arrive in your account."
+    },
+    {
+      "type": "heading",
+      "text": "5. Follow Up Politely but Promptly"
+    },
+    {
+      "type": "paragraph",
+      "text": "Don't feel guilty about asking for money you've earned. Set up a gentle reminder schedule (e.g., 3 days before due, on the due date, and 7 days past due). Politeness goes a long way in maintaining great relationships while securing your revenue."
+    }
+  ]
+}

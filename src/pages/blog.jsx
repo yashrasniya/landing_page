@@ -3,201 +3,10 @@ import PublicMenu from '../comonant/PublicMenu';
 import { HAS_CONTACT } from '../contact';
 import orvineLogo from "../assets/orvine_logo.svg";
 
-const BLOG_POSTS = [
-    {
-        id: 'send-invoices-on-whatsapp',
-        title: 'How to Send Invoices on WhatsApp Without Losing Track of Them',
-        subtitle: 'WhatsApp is where your customers already reply. Here is how to bill through it without turning your chat list into an accounts department.',
-        metaTitle: 'How to Send Invoices on WhatsApp | Orvine Invoice',
-        metaDescription: 'A practical guide to sending invoices on WhatsApp: what to send, how to keep a record of every bill, and how to follow up on payments without chasing chat threads.',
-        keywords: 'send invoice on whatsapp, whatsapp invoice, whatsapp business invoicing, share invoice pdf whatsapp',
-        author: 'Yash Rasniya',
-        date: 'August 4, 2026',
-        category: 'Invoicing',
-        readTime: '6 min read',
-        accent: '#7c3aed',
-        accentLight: '#f5f3ff',
-        content: [
-            { type: 'paragraph', text: "Email invoices get buried. WhatsApp messages get read. For most small businesses in India, that single difference is why a bill sent over WhatsApp gets paid days faster than the same bill sent to an inbox nobody checks." },
-            { type: 'paragraph', text: "The problem is what happens next. Once you start billing through chat, your payment records live scattered across dozens of conversations, and by the end of the quarter nobody can say which invoices actually went out. Here is how to get the speed without the mess." },
-            { type: 'heading', text: '1. Send a PDF, Not a Screenshot' },
-            { type: 'paragraph', text: "A screenshot of an invoice is not an invoice. It cannot be forwarded to an accountant cleanly, it compresses badly on the recipient's phone, and it carries none of the document metadata a buyer needs for their own records. Always attach a proper PDF, named something a human can find later, such as INV-2026-0142-AcmeTextiles.pdf." },
-            { type: 'heading', text: '2. Put the Three Things That Matter in the Message Itself' },
-            { type: 'paragraph', text: "Your customer should not have to open the attachment to know what you want. The chat message should state the amount due, the due date, and how to pay. The PDF is the record; the message is the request. Keeping them separate is what turns a document into a payment." },
-            { type: 'heading', text: '3. Use a Business Number, Not Your Personal One' },
-            { type: 'paragraph', text: "Billing from a personal number blurs the line between your work and your life, and it makes handing the account to a colleague nearly impossible. A WhatsApp Business number gives you a catalogue, away messages, and labels for organising chats by payment status. If you are not ready to set one up, a shared business sending number is a reasonable starting point." },
-            { type: 'blockquote', text: 'The point of billing over WhatsApp is not that it is casual. It is that it is fast. Everything else about the invoice should stay exactly as formal as it always was.' },
-            { type: 'heading', text: '4. Record the Send, Not Just the Sale' },
-            { type: 'paragraph', text: "This is the step most businesses skip. Every invoice you send over chat needs a corresponding entry in your billing system, marked as sent, with a date. Otherwise your only record of the transaction is a chat thread that any phone change can erase. If your invoicing software can send to WhatsApp directly, the record is created for you and the two never drift apart." },
-            { type: 'heading', text: '5. Follow Up on a Schedule, Not on a Feeling' },
-            { type: 'paragraph', text: "Chat makes chasing payment feel personal, so most owners delay it. Take the decision out of the moment: a short reminder three days before the due date, one on the day, and one a week after. Because you are working from a list of unpaid invoices rather than scrolling your chats, nobody gets messaged twice and nobody gets forgotten." },
-            { type: 'heading', text: 'A Note on Consent' },
-            { type: 'paragraph', text: "Send invoices over WhatsApp to customers who have agreed to receive them there. Unsolicited business messaging irritates recipients and can get a number restricted. Asking once, at the point of sale, is enough." }
-        ]
-    },
-    {
-        id: 'purchase-invoice-vs-sales-invoice',
-        title: 'Purchase Invoice vs Sales Invoice: What Every Business Owner Should Know',
-        subtitle: 'Two documents, opposite directions, and one of them is quietly costing you money if you are not recording it.',
-        metaTitle: 'Purchase Invoice vs Sales Invoice: Key Differences Explained',
-        metaDescription: 'Understand the difference between a purchase invoice and a sales invoice, why recording both matters for Input Tax Credit and margin tracking, and how to keep the two sides reconciled.',
-        keywords: 'purchase invoice vs sales invoice, purchase invoice meaning, sales invoice difference, purchase register, input tax credit',
-        author: 'Orvine Team',
-        date: 'July 30, 2026',
-        category: 'Purchases',
-        readTime: '7 min read',
-        accent: '#2563eb',
-        accentLight: '#eff6ff',
-        content: [
-            { type: 'paragraph', text: "Most business owners can describe a sales invoice without hesitation. Ask about the purchase side and the answer gets vaguer, usually something about a pile of supplier bills in a drawer. That gap is expensive, and it shows up in two places: the tax you overpay and the margins you cannot explain." },
-            { type: 'heading', text: 'The Same Document, Seen From Two Sides' },
-            { type: 'paragraph', text: "A single transaction produces one document that both parties record differently. When you sell goods, you issue a sales invoice and record revenue. The buyer receives that exact document and records it as a purchase invoice against their expenses. Nothing about the paper changes. Only the direction does." },
-            { type: 'paragraph', text: "So a purchase invoice is simply a bill you have received from a supplier for something your business bought, whether that is raw material, stock for resale, or a service like accounting or transport." },
-            { type: 'heading', text: 'Why the Purchase Side Is the One People Neglect' },
-            { type: 'paragraph', text: "Sales invoices get recorded because the money is owed to you and you will chase it. Purchase invoices arrive already paid, or payable to someone who will chase you, so recording them feels optional. It is not. Under GST, the tax you paid on business purchases can generally be set off against the tax you collected on sales through Input Tax Credit. Every unrecorded supplier bill is credit you have simply chosen not to claim." },
-            { type: 'blockquote', text: 'An unrecorded purchase invoice is not a missing piece of paper. It is tax you have already paid and will not get back.' },
-            { type: 'heading', text: 'What a Purchase Register Actually Gives You' },
-            { type: 'paragraph', text: "Recording purchases in the same system as your sales produces three things you cannot get from sales data alone. You get true gross margin, because you finally know what the goods cost. You get supplier history, so you can see who raised prices and when. And you get a purchase register that makes reconciliation at filing time a lookup rather than an excavation." },
-            { type: 'heading', text: 'Matching the Two Sides' },
-            { type: 'paragraph', text: "Reconciliation means confirming that the credit you are claiming matches what your suppliers actually reported. Discrepancies usually come from a small set of causes: the supplier filed late, someone typed a GSTIN incorrectly, or an invoice was recorded in the wrong period. Checking monthly keeps these small. Checking annually turns them into a project." },
-            { type: 'heading', text: 'Practical Starting Point' },
-            { type: 'paragraph', text: "If you are not recording purchases at all today, do not attempt to backfill a year of bills. Start with the current month, record every supplier invoice as it arrives, and let the register build forward. Three months of clean data is more useful than a year of half-remembered entries." }
-        ]
-    },
-    {
-        id: 'ocr-purchase-invoice-data-entry',
-        title: 'Stop Typing Supplier Bills: How OCR Handles Purchase Invoice Data Entry',
-        subtitle: 'Manual data entry is slow, and that is the least of its problems. Here is what changes when a scanner reads the bill instead.',
-        metaTitle: 'OCR for Purchase Invoices: Automate Supplier Bill Data Entry',
-        metaDescription: 'How OCR reads supplier bills and turns them into purchase invoice records automatically, what it gets right, where it still needs a human check, and how to roll it out safely.',
-        keywords: 'ocr invoice data entry, scan purchase invoice, automate supplier bill entry, invoice scanning software',
-        author: 'Orvine Operations',
-        date: 'July 24, 2026',
-        category: 'Purchases',
-        readTime: '6 min read',
-        accent: '#d97706',
-        accentLight: '#fffbeb',
-        content: [
-            { type: 'paragraph', text: "A supplier bill has perhaps forty fields worth capturing: the vendor, the GSTIN, the date, the invoice number, and then a line item table that might run to thirty rows. Typing that takes a few minutes. Typing two hundred of them a month takes a person." },
-            { type: 'paragraph', text: "Optical Character Recognition reads the document and extracts those fields for you. The technology is not new, but it has become reliable enough on ordinary phone photographs that it is now worth the setup for businesses far smaller than the ones that adopted it first." },
-            { type: 'heading', text: 'What Actually Happens When You Scan a Bill' },
-            { type: 'paragraph', text: "The system takes an image or PDF and works through it in stages. It finds the text and its position on the page, then identifies which pieces of text are which fields, using layout cues rather than fixed coordinates. Finally it maps the line items into rows, matching descriptions against your existing product catalogue where it can. What lands in front of you is a draft purchase invoice, filled in and waiting for approval." },
-            { type: 'heading', text: 'The Error Rate Is Not Zero, and That Is Fine' },
-            { type: 'paragraph', text: "OCR misreads things. Faded thermal paper, handwritten additions in the margin, an unusual multi-page layout, a currency symbol that looks like a digit. The correct mental model is not a machine that replaces the data entry clerk, but one that produces a first draft the clerk corrects." },
-            { type: 'paragraph', text: "That distinction matters for how you roll it out. Never post scanned invoices straight to your books without review. Keep a confirmation step where a human sees the extracted values next to the original image and approves them." },
-            { type: 'blockquote', text: 'The value of OCR is not that it is always right. It is that checking a filled form takes fifteen seconds and filling an empty one takes four minutes.' },
-            { type: 'heading', text: 'What Improves Accuracy Most' },
-            { type: 'paragraph', text: "Three habits do most of the work. Photograph bills flat and in good light, because skew and shadow cause more errors than any other factor. Keep your supplier list and product catalogue current, so the system has something to match against. And correct mistakes in the system rather than working around them, since consistent vendor formats get recognised more reliably over time." },
-            { type: 'heading', text: 'Where the Time Actually Goes' },
-            { type: 'paragraph', text: "Businesses that adopt scanning usually expect to save the typing. What they notice instead is that bills get recorded on the day they arrive rather than in a monthly catch-up session. The purchase register stops being a backlog, reconciliation stops being a crisis, and the month-end close moves from a week to an afternoon." }
-        ]
-    },
-    {
-        id: 'sales-report-metrics-to-track',
-        title: '7 Numbers in Your Sales Report That Actually Predict Growth',
-        subtitle: 'Revenue tells you what already happened. These figures tell you what is about to.',
-        metaTitle: '7 Sales Report Metrics Small Businesses Should Track',
-        metaDescription: 'The sales report metrics that matter beyond total revenue: gross margin, customer concentration, repeat rate, average invoice value, days to payment, and more.',
-        keywords: 'sales report metrics, small business kpis, gross margin tracking, average invoice value, sales analytics',
-        author: 'Yash Rasniya',
-        date: 'July 18, 2026',
-        category: 'Reports',
-        readTime: '8 min read',
-        accent: '#4f46e5',
-        accentLight: '#eef2ff',
-        content: [
-            { type: 'paragraph', text: "Most owners open their sales report, look at the revenue total, compare it to last month, and close it. That number is real, but it is entirely backward-looking, and it hides almost everything that determines whether the next quarter goes well. Here are seven figures that carry more signal." },
-            { type: 'heading', text: '1. Gross Margin, Not Revenue' },
-            { type: 'paragraph', text: "Revenue growth with shrinking margin is a business getting busier and poorer at the same time. Track what is left after the cost of the goods you sold, as a percentage, month over month. A falling percentage during a rising revenue month is the single most useful early warning a small business gets, and it requires that you record purchases properly." },
-            { type: 'heading', text: '2. Customer Concentration' },
-            { type: 'paragraph', text: "Work out what share of the last quarter came from your largest customer, and from your top five. If one client is a third of your revenue, you do not have a business with a big client, you have a business with a single point of failure. Nothing about the number is wrong; not knowing it is." },
-            { type: 'heading', text: '3. Repeat Purchase Rate' },
-            { type: 'paragraph', text: "What proportion of the customers you billed this month had bought from you before? Selling to an existing customer costs a fraction of finding a new one, so a falling repeat rate means your acquisition costs are about to rise whether or not your revenue has moved yet." },
-            { type: 'blockquote', text: 'Revenue is a scoreboard. Margin, concentration and repeat rate are the things that decide what the score will be next quarter.' },
-            { type: 'heading', text: '4. Average Invoice Value' },
-            { type: 'paragraph', text: "Total revenue divided by number of invoices. Watching this alongside invoice count separates two very different months that look identical on the top line: more customers buying the same amount, versus the same customers buying more. The strategies for continuing each are opposites." },
-            { type: 'heading', text: '5. Days to Payment' },
-            { type: 'paragraph', text: "The average gap between issuing an invoice and receiving the money. This is your cash flow expressed as a single number. A business can be profitable on paper and still fail because this figure crept from twenty days to fifty while nobody was measuring it." },
-            { type: 'heading', text: '6. Share of Revenue Overdue' },
-            { type: 'paragraph', text: "Of everything you have billed, what percentage is currently past its due date? Rising overdue share usually shows up a month or two before genuine collection trouble, which gives you time to tighten terms while the relationship is still comfortable." },
-            { type: 'heading', text: '7. Top Products by Margin, Not Volume' },
-            { type: 'paragraph', text: "Your best-selling item and your most profitable item are frequently not the same thing, and businesses routinely promote the wrong one. Rank your catalogue by total margin contributed rather than units moved, and the answer often reorders the list entirely." },
-            { type: 'heading', text: 'How Often to Look' },
-            { type: 'paragraph', text: "Monthly is right for all seven. Weekly invites overreaction to noise, and quarterly is too late to change anything. Put them on one page, look at the direction of travel rather than the absolute value, and act on the trends that persist for two months or more." }
-        ]
-    },
-    {
-        id: 'invoicing-best-practices',
-        title: '5 Invoicing Best Practices to Get Paid Faster',
-        subtitle: 'Streamline your cash flow and keep your clients happy with these simple billing standards.',
-        author: 'Yash Rasniya',
-        date: 'July 12, 2026',
-        category: 'Invoicing',
-        readTime: '5 min read',
-        accent: '#4f46e5',
-        accentLight: '#eef2ff',
-        content: [
-            { type: 'paragraph', text: "Invoicing is more than just a request for payment. It's a critical touchpoint in your customer's journey and the lifeblood of your cash flow. Yet, many small businesses struggle with delayed payments simply due to formatting, timing, or lack of clarity." },
-            { type: 'heading', text: '1. Be Clear and Detailed' },
-            { type: 'paragraph', text: 'Ambiguity is the number one cause of payment delays. Ensure your invoice lists every line item clearly, with descriptions, quantities, and individual prices. Instead of writing "consulting services," specify "Frontend Dev Consulting - 10 hours at ₹1,500/hr."' },
-            { type: 'heading', text: '2. Set Explicit Payment Terms' },
-            { type: 'paragraph', text: 'Avoid vague phrases like "payable upon receipt." Instead, set a clear net-due duration (e.g., "Net 15" or "Due by August 1, 2026"). Providing clear deadlines leaves no room for assumptions.' },
-            { type: 'heading', text: '3. Automate Your Invoicing Process' },
-            { type: 'paragraph', text: 'Sending invoices manually takes time and introduces errors. Using a tool like Orvine Invoice allows you to generate bills from templates in seconds, auto-fill customer details, and track which invoices are pending or paid.' },
-            { type: 'blockquote', text: 'Automation is not just about speed; it\'s about eliminating the human errors that cause invoices to get sent back.' },
-            { type: 'heading', text: '4. Offer Multiple Payment Methods' },
-            { type: 'paragraph', text: 'Make it as easy as possible for your customer to pay you. Offer options like bank transfers, UPI, credit cards, or digital wallets. The fewer steps required to pay, the faster the funds will arrive in your account.' },
-            { type: 'heading', text: '5. Follow Up Politely but Promptly' },
-            { type: 'paragraph', text: 'Don\'t feel guilty about asking for money you\'ve earned. Set up a gentle reminder schedule (e.g., 3 days before due, on the due date, and 7 days past due). Politeness goes a long way in maintaining great relationships while securing your revenue.' }
-        ]
-    },
-    {
-        id: 'inventory-management-guide',
-        title: 'How to Keep Your Inventory Clean and Accurate',
-        subtitle: 'Avoid stockouts and overstocking by applying these proven inventory management strategies.',
-        author: 'Orvine Operations',
-        date: 'June 28, 2026',
-        category: 'Inventory',
-        readTime: '7 min read',
-        accent: '#0891b2',
-        accentLight: '#ecfeff',
-        content: [
-            { type: 'paragraph', text: "Inventory is one of a business’s most valuable assets. But poor stock management can quickly tie up your capital, lead to wasted products, or cause missed sales opportunities. Knowing exactly what you have in stock at any given moment is critical for efficient business growth." },
-            { type: 'heading', text: '1. Implement a First-In, First-Out (FIFO) System' },
-            { type: 'paragraph', text: 'If you sell physical goods, FIFO is essential. It ensures that older stock is sold before newer stock, which is especially important for perishable items or products that can degrade over time. It keeps your inventory fresh and reduces waste.' },
-            { type: 'heading', text: '2. Conduct Regular Audits' },
-            { type: 'paragraph', text: 'Even with the best inventory software, physical counts are necessary. Schedule regular audits—whether it\'s a full annual inventory count or weekly "cycle counting" of specific high-value items—to identify discrepancies early.' },
-            { type: 'heading', text: '3. Track Supplier Performance' },
-            { type: 'paragraph', text: 'An unreliable supplier can ruin your inventory planning. Track metrics like order lead times, shipping accuracy, and item quality. Maintain relationships with backup suppliers so you are never left empty-handed.' },
-            { type: 'blockquote', text: 'Maintaining a clean inventory is about balancing the cost of storing items with the risk of running out when demand spikes.' },
-            { type: 'heading', text: '4. Integrate Billing and Stock Tracking' },
-            { type: 'paragraph', text: 'When you generate an invoice, your stock counts should update automatically. Linking your billing software with your product catalog ensures real-time accuracy and prevents you from selling items that are out of stock.' }
-        ]
-    },
-    {
-        id: 'gst-compliance-basics',
-        title: 'Demystifying GST Compliance & Tax Invoicing',
-        subtitle: 'A simple guide to understanding GST tax rules, sales registers, and invoice requirements.',
-        author: 'Orvine Team',
-        date: 'May 15, 2026',
-        category: 'Taxes',
-        readTime: '6 min read',
-        accent: '#059669',
-        accentLight: '#ecfdf5',
-        content: [
-            { type: 'paragraph', text: "Tax compliance is often a source of anxiety for business owners. With GST regulations updating regularly, ensuring that your invoices are compliant is vital to avoid penalties and ensure your customers can claim Input Tax Credit (ITC)." },
-            { type: 'heading', text: '1. What Makes a Tax Invoice Compliant?' },
-            { type: 'paragraph', text: 'A valid GST tax invoice must include specific details. These include: name, address, and GSTIN of both the supplier and recipient, a unique consecutive invoice number, the date of issue, HSN codes for goods or SAC codes for services, and a detailed tax breakdown (CGST, SGST, IGST).' },
-            { type: 'heading', text: '2. The Importance of HSN/SAC Codes' },
-            { type: 'paragraph', text: 'HSN (Harmonized System of Nomenclature) and SAC (Services Accounting Code) classify goods and services for tax purposes. Listing correct codes is mandatory and ensures that the appropriate tax rate is applied automatically.' },
-            { type: 'heading', text: '3. Maintain Organized Sales and Purchase Registers' },
-            { type: 'paragraph', text: 'Your sales and purchase registers record all transactions. Keep them updated monthly. Having organized registers makes it simple to file GSTR-1 and GSTR-3B filings, and simplifies reconciliation during tax audits.' },
-            { type: 'blockquote', text: 'Compliance isn\'t a chore if you build it directly into your daily sales workflow. Let your invoicing software handle the tax logic.' },
-            { type: 'heading', text: '4. Automate Tax Calculations' },
-            { type: 'paragraph', text: 'Calculating taxes manually is prone to rounding errors and mistakes. Good invoicing software handles CGST/SGST/IGST divisions based on state tax rules, ensuring every invoice is error-free and legally compliant.' }
-        ]
-    }
-];
+// Posts live as one JSON file each in src/content/blog/. Newest first; `pinned` posts feed "Start here".
+const BLOG_POSTS = Object.values(import.meta.glob("../content/blog/*.json", { eager: true, import: "default" }))
+    .sort((x, y) => new Date(y.date) - new Date(x.date));
+
 
 const CATEGORIES = ['All', 'Invoicing', 'Purchases', 'Inventory', 'Reports', 'Taxes'];
 
@@ -389,6 +198,25 @@ export default function BlogPage({ view, selectedPostId, onBack, onNavigateToPos
                                 Helpful tutorials, advice on managing billing, optimizing inventory levels, and staying compliant.
                             </p>
                         </div>
+
+                        {/* Start here: first three guides, shown only when nothing is filtered */}
+                        {selectedCategory === 'All' && !searchQuery && (
+                            <section aria-label="Start here" style={{ marginBottom: '48px' }}>
+                                <h2 style={{ fontSize: '14px', fontWeight: 800, color: '#4f46e5', letterSpacing: '0.08em', margin: '0 0 16px' }}>START HERE</h2>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
+                                    {BLOG_POSTS.filter(p => p.pinned).slice(0, 3).map(post => (
+                                        <button key={post.id} onClick={() => onNavigateToPost(post.id)} style={{
+                                            textAlign: 'left', cursor: 'pointer', background: 'white',
+                                            border: '1px solid #e2e8f0', borderLeft: `4px solid ${post.accent}`,
+                                            borderRadius: '14px', padding: '18px 20px', fontFamily: 'inherit',
+                                        }}>
+                                            <span style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: post.accent, marginBottom: '6px' }}>{post.category.toUpperCase()}</span>
+                                            <span style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: '#0f172a', lineHeight: 1.4 }}>{post.title}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
 
                         {/* Search and Filters */}
                         <div style={{
