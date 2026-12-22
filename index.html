@@ -1,32 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 
 <head>
    <meta charset="UTF-8">
-   <link rel="icon" type="image/svg+xml" href="/src/assets/orvine_logo.svg" />
+   <!-- Stable, unhashed paths: Google caches favicons by URL and re-crawls them
+        rarely, so these must not change filename between builds. -->
+   <link rel="icon" href="/favicon.ico" sizes="any" />
+   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Invoice Orvine - Smart Billing & Inventory Management Software</title>
    
    <!-- SEO Metadata -->
-   <meta name="description" content="Invoice Orvine is a fast, professional billing and inventory software for modern businesses. Create customizable templates, track stock quantities, manage customers, and generate sales analytics." />
+   <!-- description and canonical are emitted per-route by the page components
+        (landing/blog/pricing/privacy); duplicating them here gave every page two
+        conflicting canonicals, so they intentionally live only in React. -->
    <meta name="keywords" content="billing software, invoice templates, inventory manager, billing dashboard, GST invoice, sales reports, customer tracker, financial analytics" />
    <meta name="robots" content="index, follow" />
-   <link rel="canonical" href="https://invoice.orvine.in" />
+   
+   <!-- Fonts -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-   <!-- Open Graph / Facebook -->
-   <meta property="og:type" content="website" />
-   <meta property="og:title" content="Invoice Orvine - Smart Invoicing & Stock Tracking" />
-   <meta property="og:description" content="Generate beautiful customized invoices, monitor real-time stock levels, keep client logs, and export monthly sales analytics. Join our early access list today!" />
+   <script type="application/ld+json">
+   {
+     "@context": "https://schema.org",
+     "@type": "Organization",
+     "name": "Invoice Orvine",
+     "url": "https://invoice.orvine.in/",
+     "logo": "https://invoice.orvine.in/favicon-192.png",
+     "description": "Smart Billing & Inventory Management Software"
+   }
+   </script>
+
+   <!-- Open Graph / Twitter: only the site-wide image lives here. Per-page
+        og:title / og:description / og:url are emitted by the page components,
+        so keeping copies here would leave every blog post advertising the
+        homepage URL to crawlers that take the first tag they find. -->
    <meta property="og:image" content="https://invoice.orvine.in/feature_template_builder.png" />
-   <meta property="og:url" content="https://invoice.orvine.in" />
-
-   <!-- Twitter -->
    <meta name="twitter:card" content="summary_large_image" />
-   <meta name="twitter:title" content="Invoice Orvine - Billing Software for Modern Businesses" />
-   <meta name="twitter:description" content="Create invoices with custom layout components, automate stock quantity updates, and generate monthly tax breakdowns instantly." />
    <meta name="twitter:image" content="https://invoice.orvine.in/feature_template_builder.png" />
 
-   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 
 <body>
@@ -39,8 +54,8 @@
             <a href="#template-builder">Templates</a>
             <a href="#inventory">Inventory</a>
             <a href="#reports">Reports</a>
-            <a href="https://invoice.orvine.in/login">Log In</a>
-            <a href="https://invoice.orvine.in/SignUp">Get Started</a>
+            <a href="https://invoice.orvine.in/app/login">Log In</a>
+            <a href="https://invoice.orvine.in/app/signup">Get Started</a>
          </nav>
       </header>
 
@@ -49,8 +64,8 @@
          <section>
             <h1>Smart Billing, Zero Hassle</h1>
             <p>Create stunning invoices, manage your inventory, track customers, and get detailed sales reports — all from one beautiful dashboard.</p>
-            <a href="https://invoice.orvine.in/SignUp">Start for Free</a>
-            <a href="https://invoice.orvine.in/login">Log In</a>
+            <a href="https://invoice.orvine.in/app/signup">Start for Free</a>
+            <a href="https://invoice.orvine.in/app/login">Log In</a>
          </section>
 
          <!-- Stats Section -->
@@ -147,6 +162,7 @@
       <footer>
          <p>© All rights reserved. Invoice Orvine.</p>
          <a href="/?page=privacy">Privacy Policy</a>
+         <a href="/terms">Terms of Service</a>
          <a href="/?page=blog">Blog</a>
       </footer>
    </div>

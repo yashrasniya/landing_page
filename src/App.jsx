@@ -1,85 +1,74 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate, useParams } from 'react-router-dom';
 import './App.css';
 import './style/root.css';
 import { LandingPage } from './pages/landing.jsx';
 import PrivacyPolicy from './pages/privacy.jsx';
-import BlogPage from './pages/blog.jsx';
+import TermsOfService from './pages/terms.jsx';
+import DeleteAccount from './pages/delete-account.jsx';
+import Loader from './Loader.jsx';
+
+const BlogPage = React.lazy(() => import('./pages/blog.jsx'));
+const PricingPage = React.lazy(() => import('./pages/pricing.jsx'));
+
+function NotFound() {
+  return (
+    <div style={{ padding: '100px', textAlign: 'center', fontFamily: 'Inter' }}>
+      <h1>404 - Not Found</h1>
+      <p>The page you are looking for does not exist.</p>
+      <a href="/">Go back home</a>
+    </div>
+  );
+}
+
+// Wrapper for Blog to handle URL params
+function BlogWrapper() {
+  const navigate = useNavigate();
+  const { postId } = useParams();
+  
+  return (
+    <BlogPage 
+      view={postId ? 'blog-post' : 'blog'}
+      selectedPostId={postId || null}
+      onBack={() => navigate('/')}
+      onNavigateToPost={(id) => navigate(`/blog/${id}`)}
+      onNavigateToBlog={() => navigate('/blog')}
+    />
+  );
+}
+
+function AppContent() {
+  const navigate = useNavigate();
+
+  return (
+    <Suspense fallback={<Loader />}>
+      <Routes>
+        <Route path="/" element={
+          <LandingPage 
+            onViewPrivacy={() => navigate('/privacy')} 
+            onViewTerms={() => navigate('/terms')}
+            onViewBlog={() => navigate('/blog')} 
+            onViewPricing={() => navigate('/pricing')}
+          />
+        } />
+        <Route path="/blog" element={<BlogWrapper />} />
+        <Route path="/blog/:postId" element={<BlogWrapper />} />
+        <Route path="/pricing" element={<PricingPage onBack={() => navigate('/')} />} />
+        <Route path="/privacy" element={<PrivacyPolicy onBack={() => navigate('/')} />} />
+        <Route path="/terms" element={<TermsOfService onBack={() => navigate('/')} />} />
+        <Route path="/delete-account" element={<DeleteAccount onBack={() => navigate('/')} />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Suspense>
+  );
+}
 
 function App() {
-    const [view, setView] = useState('landing'); // 'landing', 'privacy', 'blog', or 'blog-post'
-    const [selectedPostId, setSelectedPostId] = useState(null);
-
-    // Sync state from URL query parameters on load & popstate (browser back/forward)
-    useEffect(() => {
-        const handleSyncFromUrl = () => {
-            const params = new URLSearchParams(window.location.search);
-            const page = params.get('page');
-            const post = params.get('post');
-
-            if (page === 'privacy') {
-                setView('privacy');
-                setSelectedPostId(null);
-            } else if (page === 'blog') {
-                if (post) {
-                    setSelectedPostId(post);
-                    setView('blog-post');
-                } else {
-                    setView('blog');
-                    setSelectedPostId(null);
-                }
-            } else {
-                setView('landing');
-                setSelectedPostId(null);
-            }
-        };
-
-        handleSyncFromUrl();
-        window.addEventListener('popstate', handleSyncFromUrl);
-        return () => window.removeEventListener('popstate', handleSyncFromUrl);
-    }, []);
-
-    // Helper to update state and URL query parameters
-    const navigateTo = (newView, postId = null) => {
-        setView(newView);
-        setSelectedPostId(postId);
-
-        const url = new URL(window.location.href);
-        if (newView === 'landing') {
-            url.searchParams.delete('page');
-            url.searchParams.delete('post');
-        } else {
-            url.searchParams.set('page', newView === 'blog-post' ? 'blog' : newView);
-            if (postId) {
-                url.searchParams.set('post', postId);
-            } else {
-                url.searchParams.delete('post');
-            }
-        }
-        window.history.pushState({}, '', url.pathname + url.search);
-    };
-
-    if (view === 'privacy') {
-        return <PrivacyPolicy onBack={() => navigateTo('landing')} />;
-    }
-
-    if (view === 'blog' || view === 'blog-post') {
-        return (
-            <BlogPage 
-                view={view}
-                selectedPostId={selectedPostId}
-                onBack={() => navigateTo('landing')}
-                onNavigateToPost={(postId) => navigateTo('blog-post', postId)}
-                onNavigateToBlog={() => navigateTo('blog')}
-            />
-        );
-    }
-
-    return (
-        <LandingPage 
-            onViewPrivacy={() => navigateTo('privacy')} 
-            onViewBlog={() => navigateTo('blog')} 
-        />
-    );
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
 }
 
 export default App;

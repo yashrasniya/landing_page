@@ -1,4 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
+import {
+    FileText, Package, Receipt, ScanLine, MessageCircle,
+    Share2, Palette, BarChart3, Download, Code2,
+} from 'lucide-react';
 import orvineLogo from "../assets/orvine_logo.svg"
 
 
@@ -31,7 +35,7 @@ const FEATURES = [
             'Live preview before saving',
             'Save unlimited templates',
         ],
-        img: '/feature_template_builder.png',
+        img: '/feature_template_builder.webp',
         accent: '#4f46e5',
         accentLight: '#eef2ff',
         icon: (
@@ -56,7 +60,7 @@ const FEATURES = [
             'One-click apply & customize',
             'Regularly updated gallery',
         ],
-        img: '/feature_prebuilt_templates.png',
+        img: '/feature_prebuilt_templates.webp',
         accent: '#7c3aed',
         accentLight: '#f5f3ff',
         icon: (
@@ -81,7 +85,7 @@ const FEATURES = [
             'Auto-fill items in bills',
             'Search & filter catalog',
         ],
-        img: '/feature_inventory.png',
+        img: '/feature_inventory.webp',
         accent: '#0891b2',
         accentLight: '#ecfeff',
         icon: (
@@ -106,7 +110,7 @@ const FEATURES = [
             'Quick search & filter',
             'Auto-populate client info',
         ],
-        img: '/feature_customers.png',
+        img: '/feature_customers.webp',
         accent: '#2563eb',
         accentLight: '#eff6ff',
         icon: (
@@ -132,7 +136,7 @@ const FEATURES = [
             'Exportable PDF reports',
             'Top-selling products insight',
         ],
-        img: '/feature_sales_report.png',
+        img: '/feature_sales_report.webp',
         accent: '#059669',
         accentLight: '#ecfdf5',
         icon: (
@@ -145,6 +149,56 @@ const FEATURES = [
         flip: false,
     },
 ];
+
+/* ─── Full capability catalogue (mirrors the plan features on /pricing) ─── */
+const PLATFORM_FEATURES = [
+    {
+        code: 'invoicing', name: 'Invoicing', plan: 'Free', Icon: FileText,
+        blurb: 'Raise clean, GST-ready invoices in seconds and send them the moment they are done.',
+    },
+    {
+        code: 'inventory', name: 'Inventory', plan: 'Free', Icon: Package,
+        blurb: 'Track stock levels in real time and auto-fill items straight into any bill.',
+    },
+    {
+        code: 'purchases_invoice', name: 'Purchases Invoice', plan: 'Free', Icon: Receipt,
+        blurb: 'Record supplier bills next to your sales so your books stay balanced on both sides.',
+    },
+    {
+        code: 'template_designer', name: 'Template Designer', plan: 'Free', Icon: Palette,
+        blurb: 'Design pixel-perfect invoice templates that match your brand — no code needed.',
+    },
+    {
+        code: 'whatsapp_shared_number', name: 'Shared WhatsApp Number', plan: 'Free', Icon: Share2,
+        blurb: 'No WhatsApp Business account yet? Send invoices through our shared number from day one.',
+    },
+    {
+        code: 'whatsapp_integration', name: 'WhatsApp Integration', plan: 'Pro', Icon: MessageCircle,
+        blurb: 'Connect your own WhatsApp Business number and deliver invoices where clients already are.',
+    },
+    {
+        code: 'ocr_purchase_invoice', name: 'OCR Purchase Invoice', plan: 'Pro', Icon: ScanLine,
+        blurb: 'Scan a supplier bill and let OCR read the line items for you — no manual re-typing.',
+    },
+    {
+        code: 'advanced_reports', name: 'Advanced Reports', plan: 'Pro', Icon: BarChart3,
+        blurb: 'Revenue trends, GST summaries and top-seller insights, ready whenever you need them.',
+    },
+    {
+        code: 'bulk_export', name: 'Bulk Export', plan: 'Pro', Icon: Download,
+        blurb: 'Pull invoices, ledgers and reports out in bulk the moment your accountant asks.',
+    },
+    {
+        code: 'api_access', name: 'API Access', plan: 'Enterprise', Icon: Code2,
+        blurb: 'Wire Invoice Orvine into your own systems with a clean, documented REST API.',
+    },
+];
+
+const PLAN_TAG = {
+    Free: { bg: '#f1f5f9', fg: '#475569' },
+    Pro: { bg: '#eef2ff', fg: '#4f46e5' },
+    Enterprise: { bg: '#f5f3ff', fg: '#7c3aed' },
+};
 
 /* ─── Stats ─── */
 const STATS = [
@@ -257,15 +311,129 @@ function FeatureSection({ feature }) {
     );
 }
 
+/* ─── Everything-in-the-box grid ─── */
+function CapabilityGrid({ onViewPricing }) {
+    const [ref, visible] = useFadeIn();
+
+    return (
+        <section
+            ref={ref}
+            id="capabilities"
+            style={{
+                padding: '40px 24px 100px',
+                opacity: visible ? 1 : 0,
+                transform: visible ? 'translateY(0)' : 'translateY(48px)',
+                transition: 'opacity 0.7s ease, transform 0.7s ease',
+            }}
+        >
+            <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+                <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+                    <div style={{ display: 'inline-block', background: '#eef2ff', borderRadius: '99px', padding: '6px 18px', marginBottom: '20px' }}>
+                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#4f46e5', letterSpacing: '0.05em' }}>✦ EVERYTHING IN THE BOX</span>
+                    </div>
+                    <h2 style={{
+                        fontSize: 'clamp(26px, 4vw, 40px)', fontWeight: 900,
+                        color: '#0f172a', letterSpacing: '-1px', marginBottom: '16px',
+                    }}>
+                        One platform, every workflow
+                    </h2>
+                    <p style={{ fontSize: '17px', color: '#64748b', maxWidth: '560px', margin: '0 auto', lineHeight: 1.75 }}>
+                        Sales and purchases, stock and reports, WhatsApp delivery and API access — here is the full toolkit, and the plan each one starts on.
+                    </p>
+                </div>
+
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                    gap: '20px',
+                }}>
+                    {PLATFORM_FEATURES.map(({ code, name, blurb, plan, Icon }) => {
+                        const tag = PLAN_TAG[plan];
+                        return (
+                            <div
+                                key={code}
+                                style={{
+                                    background: 'white',
+                                    border: '1px solid #e2e8f0',
+                                    borderRadius: '16px',
+                                    padding: '24px',
+                                    transition: 'transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
+                                }}
+                                onMouseEnter={e => {
+                                    e.currentTarget.style.transform = 'translateY(-4px)';
+                                    e.currentTarget.style.boxShadow = '0 18px 40px rgba(79,70,229,0.12)';
+                                    e.currentTarget.style.borderColor = '#c7d2fe';
+                                }}
+                                onMouseLeave={e => {
+                                    e.currentTarget.style.transform = 'translateY(0)';
+                                    e.currentTarget.style.boxShadow = 'none';
+                                    e.currentTarget.style.borderColor = '#e2e8f0';
+                                }}
+                            >
+                                <div style={{
+                                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                                    gap: '12px', marginBottom: '16px',
+                                }}>
+                                    <div style={{
+                                        width: '42px', height: '42px', borderRadius: '12px',
+                                        background: 'linear-gradient(135deg, #eef2ff, #f5f3ff)',
+                                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                                        flexShrink: 0,
+                                    }}>
+                                        <Icon size={20} color="#4f46e5" strokeWidth={2} />
+                                    </div>
+                                    <span style={{
+                                        background: tag.bg, color: tag.fg,
+                                        padding: '4px 10px', borderRadius: '99px',
+                                        fontSize: '11px', fontWeight: 700, letterSpacing: '0.02em',
+                                        whiteSpace: 'nowrap',
+                                    }}>
+                                        {plan === 'Pro' ? 'Pro+' : plan}
+                                    </span>
+                                </div>
+                                <h3 style={{ fontSize: '17px', fontWeight: 800, color: '#0f172a', marginBottom: '8px' }}>
+                                    {name}
+                                </h3>
+                                <p style={{ fontSize: '14px', color: '#64748b', lineHeight: 1.7, margin: 0 }}>
+                                    {blurb}
+                                </p>
+                            </div>
+                        );
+                    })}
+                </div>
+
+                <div style={{ textAlign: 'center', marginTop: '40px' }}>
+                    <a
+                        href="/pricing"
+                        onClick={(e) => { e.preventDefault(); onViewPricing(); }}
+                        style={{
+                            display: 'inline-flex', alignItems: 'center', gap: '8px',
+                            fontSize: '15px', fontWeight: 700, color: '#4f46e5',
+                            textDecoration: 'none', padding: '12px 24px',
+                            border: '1px solid #c7d2fe', borderRadius: '12px',
+                            transition: 'background 0.2s',
+                        }}
+                        onMouseEnter={e => e.currentTarget.style.background = '#eef2ff'}
+                        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                    >
+                        Compare plans & limits →
+                    </a>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 /* ─── Main Landing Page ─── */
-function LandingPage({ onViewPrivacy, onViewBlog }) {
+function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing }) {
     const [scrolled, setScrolled] = useState(false);
-    const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
-    const [email, setEmail] = useState('');
-    const [submitted, setSubmitted] = useState(false);
-    const [error, setError] = useState('');
     const [heroRef, heroVisible] = useFadeIn();
     const [statsRef, statsVisible] = useFadeIn();
+
+    const [isWaitlistOpen, setIsWaitlistOpen] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+    const [email, setEmail] = useState('');
+    const [error, setError] = useState('');
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
@@ -275,6 +443,16 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
 
     return (
         <div style={{ fontFamily: "'Inter', 'Segoe UI', sans-serif", background: '#f8fafc', minHeight: '100vh', overflowX: 'hidden' }}>
+            <title>Invoice Orvine - Smart Billing & Inventory Management Software</title>
+            <meta name="description" content="Create stunning invoices, manage your inventory, track customers, and get detailed sales reports — all from one beautiful dashboard." />
+            <link rel="canonical" href="https://invoice.orvine.in/" />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content="Invoice Orvine - Smart Invoicing & Stock Tracking" />
+            <meta property="og:description" content="Generate beautiful customized invoices, monitor real-time stock levels, keep client logs, and export monthly sales analytics." />
+            <meta property="og:url" content="https://invoice.orvine.in/" />
+            <meta name="twitter:title" content="Invoice Orvine - Billing Software for Modern Businesses" />
+            <meta name="twitter:description" content="Create invoices with custom layout components, automate stock quantity updates, and generate monthly tax breakdowns instantly." />
+
             {/* ── Google Font ── */}
             <link rel="preconnect" href="https://fonts.googleapis.com" />
             <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -325,7 +503,15 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                                 {id === 'template-builder' ? 'Templates' : id === 'inventory' ? 'Inventory' : 'Reports'}
                             </a>
                         ))}
-                        <a className="desktop-only" onClick={onViewBlog} style={{
+                        <a className="desktop-only" href="/pricing" onClick={(e) => { e.preventDefault(); onViewPricing(); }} style={{
+                            fontSize: '14px', fontWeight: 500, color: '#64748b',
+                            textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
+                            cursor: 'pointer', transition: 'color 0.2s, background 0.2s',
+                        }}
+                            onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
+                            onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
+                        >Pricing</a>
+                        <a className="desktop-only" href="/blog" onClick={(e) => { e.preventDefault(); onViewBlog(); }} style={{
                             fontSize: '14px', fontWeight: 500, color: '#64748b',
                             textDecoration: 'none', padding: '6px 12px', borderRadius: '8px',
                             cursor: 'pointer', transition: 'color 0.2s, background 0.2s',
@@ -333,7 +519,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                             onMouseEnter={e => { e.currentTarget.style.color = '#4f46e5'; e.currentTarget.style.background = '#eef2ff'; }}
                             onMouseLeave={e => { e.currentTarget.style.color = '#64748b'; e.currentTarget.style.background = 'transparent'; }}
                         >Blog</a>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/login'} style={{
+                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
                             fontSize: '14px', fontWeight: 600, color: '#4f46e5',
                             background: 'transparent', border: 'none', cursor: 'pointer',
                             padding: '8px 14px', borderRadius: '8px',
@@ -342,7 +528,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                             onMouseEnter={e => e.currentTarget.style.background = '#eef2ff'}
                             onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                         >Log In</button>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/SignUp'} style={{
+                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
                             fontSize: '14px', fontWeight: 700, color: 'white',
                             background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                             border: 'none', cursor: 'pointer',
@@ -423,7 +609,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
 
                 <div ref={heroRef} style={{
                     maxWidth: '780px', position: 'relative', zIndex: 1,
-                    opacity: heroVisible ? 1 : 0,
+                    opacity: 1,
                     transform: heroVisible ? 'translateY(0)' : 'translateY(40px)',
                     transition: 'opacity 0.8s ease, transform 0.8s ease',
                 }}>
@@ -463,7 +649,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                     </p>
 
                     <div className="hero-buttons" style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/SignUp'} style={{
+                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
                             padding: '15px 34px', fontSize: '16px', fontWeight: 700,
                             color: 'white', background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                             border: 'none', borderRadius: '14px', cursor: 'pointer',
@@ -479,7 +665,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                                 <path d="M3 9h12M9 3l6 6-6 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                         </button>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/login'} style={{
+                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
                             padding: '15px 34px', fontSize: '16px', fontWeight: 600,
                             color: '#4f46e5', background: 'white',
                             border: '2px solid #c7d2fe', borderRadius: '14px', cursor: 'pointer',
@@ -494,7 +680,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                 {/* Hero visual — mock invoice */}
                 <div className="mock-dashboard" style={{
                     marginTop: '72px', maxWidth: '860px', width: '100%', position: 'relative', zIndex: 1,
-                    opacity: heroVisible ? 1 : 0,
+                    opacity: 1,
                     transform: heroVisible ? 'translateY(0)' : 'translateY(60px)',
                     transition: 'opacity 1s ease 0.3s, transform 1s ease 0.3s',
                 }}>
@@ -619,6 +805,9 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
             {/* ─────────────── FEATURE SECTIONS ─────────────── */}
             {FEATURES.map(f => <FeatureSection key={f.id} feature={f} />)}
 
+            {/* ─────────────── FULL CAPABILITY GRID ─────────────── */}
+            <CapabilityGrid onViewPricing={onViewPricing} />
+
             {/* ─────────────── CTA BANNER ─────────────── */}
             <section style={{
                 margin: '0 24px 100px',
@@ -642,7 +831,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                         Join hundreds of businesses already using <span style={{ fontFamily: "'JetBrains Mono', monospace" }}> Invoice Orvine</span> to save time and look professional.
                     </p>
                     <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/SignUp'} style={{
+                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/signup'} style={{
                             padding: '15px 36px', fontSize: '16px', fontWeight: 800,
                             color: '#4f46e5', background: 'white', border: 'none', borderRadius: '14px',
                             cursor: 'pointer', boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
@@ -653,7 +842,7 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                         >
                             Create Free Account →
                         </button>
-                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/login'} style={{
+                        <button onClick={() => window.location.href = 'https://invoice.orvine.in/app/login'} style={{
                             padding: '15px 36px', fontSize: '16px', fontWeight: 600,
                             color: 'white', background: 'rgba(255,255,255,0.15)',
                             border: '1.5px solid rgba(255,255,255,0.4)', borderRadius: '14px',
@@ -685,14 +874,15 @@ function LandingPage({ onViewPrivacy, onViewBlog }) {
                     </div>
                     <p style={{ fontSize: '13px' }}>© {new Date().getFullYear()} Invoice <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine</span>. All rights reserved.</p>
                     <div style={{ display: 'flex', gap: '20px' }}>
-                        {['Templates', 'Inventory', 'Reports', 'Login', 'Privacy', 'Blog'].map(item => (
+                        {['Templates', 'Inventory', 'Reports', 'Login', 'Privacy', 'Terms', 'Blog'].map(item => (
                             <span key={item} style={{ fontSize: '13px', cursor: 'pointer', transition: 'color 0.2s' }}
                                 onMouseEnter={e => e.currentTarget.style.color = 'white'}
                                 onMouseLeave={e => e.currentTarget.style.color = '#94a3b8'}
                                 onClick={() => {
                                     if (item === 'Privacy') onViewPrivacy();
+                                    else if (item === 'Terms') onViewTerms();
                                     else if (item === 'Blog') onViewBlog();
-                                    else if (item === 'Login') window.location.href = 'https://invoice.orvine.in/login';
+                                    else if (item === 'Login') window.location.href = 'https://invoice.orvine.in/app/login';
                                     else if (item === 'Templates') document.getElementById('template-builder')?.scrollIntoView({ behavior: 'smooth' });
                                     else if (item === 'Inventory') document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
                                     else if (item === 'Reports') document.getElementById('reports')?.scrollIntoView({ behavior: 'smooth' });

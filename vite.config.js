@@ -14,7 +14,6 @@ export default defineConfig({
         outDir: 'build', // CRA's default build output
     },
     server: {
-        host: "localhost", // your local IP
-        port: 5173,            // or any port you like
+        port: 5173
     }
 });
