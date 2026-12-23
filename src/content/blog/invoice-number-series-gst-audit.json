@@ -1,0 +1,115 @@
+{
+  "id": "invoice-number-series-gst-audit",
+  "title": "How to Write an Invoice Number Series That Survives a GST Audit",
+  "subtitle": "A simple, consistent numbering system keeps your books clean and your audit stress low.",
+  "metaTitle": "Invoice Number Series for GST: A Practical Guide | Orvine Invoice",
+  "metaDescription": "Learn how to set up a clean, consistent invoice number series: no gaps, no duplicates, easy to review, and ready for an audit.",
+  "keywords": [
+    "invoice number series",
+    "GST invoice number",
+    "GST audit",
+    "invoice numbering",
+    "small business billing"
+  ],
+  "author": "Orvine Team",
+  "date": "December 23, 2026",
+  "category": "Invoicing",
+  "readTime": "5 min read",
+  "accent": "#4f46e5",
+  "accentLight": "#eef2ff",
+  "reviewed": false,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Every invoice you issue needs a number, and that number is the first thing an auditor, an accountant or a suspicious customer looks at. A clean series tells them your books are under control. A messy one, with gaps, repeats or numbers typed in by hand, invites questions you would rather not answer. Here is how to set up a numbering system that stays tidy for years."
+    },
+    {
+      "type": "heading",
+      "text": "1. Why the number matters"
+    },
+    {
+      "type": "paragraph",
+      "text": "An invoice number is the unique ID of that bill. It lets you find the invoice later, match it to a payment, and show that no sale has been quietly left out of your records. GST rules expect a unique, consecutive number on every tax invoice. The exact format and length limits are set by the government and can change, so check the current rule on the GST portal or with your accountant before you finalise your format."
+    },
+    {
+      "type": "heading",
+      "text": "2. Keep it simple and consistent"
+    },
+    {
+      "type": "paragraph",
+      "text": "The best series is boring. A common pattern is a short prefix, a year marker and a running count, for example INV/2026-27/0001. Each part has a job. The prefix tells you what kind of document it is. The year marker stops numbers from growing forever and makes each financial year easy to review. The running count makes sure every invoice is different."
+    },
+    {
+      "type": "paragraph",
+      "text": "Pick one pattern and stick with it. Changing the format halfway through a year makes your records harder to read, and harder to explain later."
+    },
+    {
+      "type": "heading",
+      "text": "3. Never skip, never reuse"
+    },
+    {
+      "type": "paragraph",
+      "text": "Two habits cause most audit trouble: gaps and duplicates. A gap, such as going from 0041 to 0043, makes people ask what happened to 0042. A duplicate, two different bills with the same number, makes it hard to prove which one is real."
+    },
+    {
+      "type": "paragraph",
+      "text": "If you make a mistake on an invoice, do not delete it and do not reuse its number. Keep a record of what happened to it, and ask your accountant how to correct or cancel it properly under the current rules. The goal is that every number has a story you can tell in one sentence."
+    },
+    {
+      "type": "heading",
+      "text": "4. Let software hand out the numbers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Typing numbers by hand is where errors creep in. Someone looks at the last paper bill, adds one and gets it wrong. Two people billing at the same counter pick the same number. A bill is cancelled and its number gets reused."
+    },
+    {
+      "type": "paragraph",
+      "text": "With Orvine Invoice, each new GST invoice is created inside the app, so you are not counting in your head or flipping through a bill book. You fill in the customer and items, and the invoice is saved in one place where you can search it later. That one change removes most of the human error from numbering."
+    },
+    {
+      "type": "heading",
+      "text": "5. Use separate series when it makes sense"
+    },
+    {
+      "type": "paragraph",
+      "text": "Many small businesses keep one series for everything and that is fine. Some prefer separate series for different branches, shops or kinds of sales so each team can bill without stepping on the other. If you do this, give each series a clearly different prefix, and write down the rule so a new staff member can follow it."
+    },
+    {
+      "type": "paragraph",
+      "text": "Whether more than one series is allowed for your kind of business, and how it should be set up, is a question for your accountant. Do not guess."
+    },
+    {
+      "type": "heading",
+      "text": "6. Start fresh each financial year, on purpose"
+    },
+    {
+      "type": "paragraph",
+      "text": "Many businesses restart the count at the beginning of each financial year and include the year in the number, which keeps things easy to review. Because the year is part of the number, 0001 in one year can never be confused with 0001 in the next. Check the current guidance on whether this suits your business, and make the switch on the first day of the year, not in the middle of a busy week."
+    },
+    {
+      "type": "heading",
+      "text": "7. A quick monthly check"
+    },
+    {
+      "type": "paragraph",
+      "text": "Once a month, take five minutes to scan your invoice list in order. Look for missing numbers, repeated numbers and dates that go backwards. If something looks off, fix the cause now, while you still remember what happened, rather than during an audit when you have to reconstruct it from memory."
+    },
+    {
+      "type": "paragraph",
+      "text": "A useful habit is to compare the list against your monthly sales report. If the invoices you can see add up to the sales you reported, your series is doing its job."
+    },
+    {
+      "type": "heading",
+      "text": "8. A short checklist"
+    },
+    {
+      "type": "paragraph",
+      "text": "Use one format and keep it. Include a year marker. Give every invoice a unique number. Do not skip numbers and do not reuse them. Record what happened to any cancelled invoice. Let your software assign the numbers. Review the list once a month. And confirm any rule you are unsure about on the GST portal or with your accountant."
+    },
+    {
+      "type": "paragraph",
+      "text": "A tidy invoice series takes a little thought on day one and almost no effort afterwards. If you want numbering handled for you, you can start with a free Orvine Invoice account, which includes 50 invoices a month."
+    }
+  ]
+}
