@@ -1,0 +1,105 @@
+{
+  "id": "gst-invoice-required-fields-checklist",
+  "title": "What to Put on a GST Invoice: A Checklist of Required Fields",
+  "subtitle": "A field-by-field checklist you can run through before any bill leaves your shop, so your customer can use it and your records hold up.",
+  "metaTitle": "GST Invoice Checklist: Fields to Include | Orvine Invoice",
+  "metaDescription": "A plain-English checklist of the fields a GST invoice usually carries: your details, the buyer's details, invoice number and date, item lines, HSN or SAC codes and the tax breakdown.",
+  "keywords": "gst invoice format, gst invoice checklist, fields on gst invoice, what to include in gst invoice, tax invoice details india",
+  "author": "Orvine Team",
+  "date": "December 28, 2026",
+  "category": "Taxes",
+  "readTime": "5 min read",
+  "accent": "#059669",
+  "accentLight": "#ecfdf5",
+  "reviewed": false,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "A GST invoice is more than a request for payment. For a registered buyer, it is the document they rely on to claim input tax credit. For you, it is the record your returns are built from. When a field is missing or wrong, the buyer may come back asking for a corrected bill, and you end up fixing paperwork instead of selling."
+    },
+    {
+      "type": "paragraph",
+      "text": "This post walks through the fields a GST invoice usually carries, grouped so you can check them in a minute. The exact list of mandatory fields is set by GST law and can change, and some fields depend on your turnover, the type of buyer or the type of supply. Use this as a working checklist, and check the current rule on the GST portal or with your accountant before you treat any field as optional."
+    },
+    {
+      "type": "heading",
+      "text": "1. Your Own Details"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start at the top of the page. Your legal business name should match what is on your GST registration, not just the shop name on your signboard. Add your full address and your GSTIN. A wrong digit in your GSTIN is one of the most common reasons a buyer cannot match your invoice in their records, so copy it from your registration certificate once and never type it by hand again."
+    },
+    {
+      "type": "heading",
+      "text": "2. The Invoice Number and Date"
+    },
+    {
+      "type": "paragraph",
+      "text": "Every invoice needs a unique number from a consistent series, and the date it was issued. Do not skip numbers, do not reuse a number after cancelling a bill, and keep one series per financial year unless your accountant advises otherwise. The format rules, such as how long the number can be and which characters are allowed, are worth confirming on the GST portal."
+    },
+    {
+      "type": "heading",
+      "text": "3. The Buyer's Details"
+    },
+    {
+      "type": "paragraph",
+      "text": "For a registered business buyer, include their name, address and GSTIN. Their GSTIN is what lets them claim credit, so a typo here costs them money and costs you goodwill. For walk-in customers who are not registered, what you need to record can depend on the bill value and the situation. Check the current rule on the GST portal or with your accountant rather than guessing."
+    },
+    {
+      "type": "heading",
+      "text": "4. Place of Supply"
+    },
+    {
+      "type": "paragraph",
+      "text": "The place of supply decides which tax applies. In broad terms, a sale within your state is usually split into CGST and SGST, and a sale to another state usually carries IGST. Getting the state wrong means the whole tax breakdown is wrong, even when the total is right. Record the buyer's state clearly on every invoice, especially when you deliver to a different address from the billing address."
+    },
+    {
+      "type": "heading",
+      "text": "5. The Item Lines"
+    },
+    {
+      "type": "paragraph",
+      "text": "Each line should describe what you sold in words a stranger could understand, along with the quantity, the unit, the rate and any discount. Then add the HSN code for goods or the SAC code for services. How many digits of the code you must show can depend on your turnover, so confirm the current requirement on the GST portal or with your accountant."
+    },
+    {
+      "type": "blockquote",
+      "text": "If a buyer's accountant could not tell what you sold from the item line alone, the description is too short."
+    },
+    {
+      "type": "heading",
+      "text": "6. The Tax Breakdown"
+    },
+    {
+      "type": "paragraph",
+      "text": "Show the taxable value for each line, the tax rate applied, and the tax amount split into CGST and SGST, or shown as IGST, as the place of supply requires. Then show the invoice total. Do not quote a rate from memory: rates are set per item and can be revised, so take them from the official rate schedule or your accountant, and update your item list when they change."
+    },
+    {
+      "type": "heading",
+      "text": "7. The Finishing Details"
+    },
+    {
+      "type": "paragraph",
+      "text": "Finish with the total in figures, and in words if your accountant prefers it, plus a signature or digital signature of the supplier or an authorised person. Some supplies need extra lines, for example a note when tax is payable by the buyer under reverse charge. If any of your sales fall into special cases like this, ask your accountant what wording to add."
+    },
+    {
+      "type": "heading",
+      "text": "A One-Minute Check Before You Send"
+    },
+    {
+      "type": "paragraph",
+      "text": "Before a bill goes out, run through five quick questions. Is my GSTIN right? Is the invoice number the next one in the series? Is the buyer's GSTIN and state right? Does every item line have a code, a rate and a clear description? Does the tax split match the place of supply? Five yeses and the invoice is ready."
+    },
+    {
+      "type": "heading",
+      "text": "Let the Software Hold the Fixed Parts"
+    },
+    {
+      "type": "paragraph",
+      "text": "Most errors on GST invoices are typing errors in details that never change. In Orvine Invoice, you save your business details once, save each customer with their GSTIN and address, and save each item in your inventory with its code and rate. New GST invoices then pick those up automatically, so your one-minute check is mostly a glance. When the bill is ready, you can send it to the customer on WhatsApp and it stays on record for your reports."
+    },
+    {
+      "type": "paragraph",
+      "text": "You can try it on the Free plan, which covers 50 invoices a month."
+    }
+  ]
+}
