@@ -8,7 +8,7 @@ const BLOG_POSTS = Object.values(import.meta.glob("../content/blog/*.json", { ea
     .sort((x, y) => new Date(y.date) - new Date(x.date));
 
 
-const CATEGORIES = ['All', 'Invoicing', 'Purchases', 'Inventory', 'Reports', 'Taxes'];
+const CATEGORIES = ['All', 'Invoicing', 'Purchases', 'Inventory', 'Reports', 'Taxes', 'Girvi'];
 
 const SITE_URL = 'https://invoice.orvine.in';
 
@@ -406,6 +406,18 @@ export default function BlogPage({ view, selectedPostId, onBack, onNavigateToPos
                                     }
                                     if (block.type === 'heading') {
                                         return <h2 key={idx} style={{ fontSize: '26px', fontWeight: 800, color: '#0f172a', marginTop: '48px', marginBottom: '16px', letterSpacing: '-0.5px' }}>{block.text}</h2>;
+                                    }
+                                    if (block.type === 'image') {
+                                        return (
+                                            <figure key={idx} style={{ margin: '32px 0 40px' }}>
+                                                <a href={block.src} target="_blank" rel="noreferrer">
+                                                    <img src={block.src} alt={block.alt} loading="lazy" style={{ width: '100%', display: 'block', borderRadius: '12px', border: '1px solid #e2e8f0' }} />
+                                                </a>
+                                                {block.caption && (
+                                                    <figcaption style={{ marginTop: '10px', fontSize: '14px', color: '#64748b', textAlign: 'center', lineHeight: 1.5 }}>{block.caption}</figcaption>
+                                                )}
+                                            </figure>
+                                        );
                                     }
                                     if (block.type === 'blockquote') {
                                         return (

@@ -1,0 +1,112 @@
+{
+  "id": "girvi-pledge-loan-management",
+  "title": "Girvi in Orvine Invoice: Keep Your Pledge Loan Register Online",
+  "subtitle": "Record ornaments, work out interest, take payments and print receipts, in the same app where you make your bills.",
+  "metaTitle": "Girvi Software for Jewellers | Orvine Invoice",
+  "metaDescription": "Manage girvi (pledge loans) online: ornament details, interest, part payments, due dates and Hindi or English receipts. Available on Orvine Invoice Pro and Enterprise.",
+  "keywords": "girvi software, girvi register, pledge loan software for jewellers, gold loan interest calculation",
+  "author": "Orvine Team",
+  "date": "December 30, 2026",
+  "category": "Girvi",
+  "readTime": "4 min read",
+  "accent": "#6d1424",
+  "accentLight": "#fbf3e4",
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "Many jewellers still run girvi from a paper register. It works until a customer asks what they owe today, and someone has to count the months, subtract the part payments and hope nothing was missed. Girvi in Orvine Invoice keeps that register for you and does the sums each time you open a loan."
+    },
+    {
+      "type": "heading",
+      "text": "See Every Loan in One List"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Girvi screen shows today's gold rate, how many loans are active, which fall due in the next seven days and which are overdue. Search by name, mobile number or girvi number. Each row shows the amount lent and the amount needed to close it today."
+    },
+    {
+      "type": "image",
+      "src": "/girvi_list.webp",
+      "alt": "Girvi list with four sample pledge loans",
+      "caption": "The girvi list. All names and amounts in these screenshots are sample data."
+    },
+    {
+      "type": "heading",
+      "text": "Add a New Girvi"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pick an old customer or add a new one, with ID details and photos if you keep them. Describe each ornament with its purity, gross weight, net weight and rate per gram, and the app shows the estimated value. It can warn you when the loan is above the share of that value you have chosen."
+    },
+    {
+      "type": "paragraph",
+      "text": "Enter the amount and terms, and you see what the customer will pay and when, before you save."
+    },
+    {
+      "type": "image",
+      "src": "/girvi_new.webp",
+      "alt": "New girvi form showing the loan terms and the total the customer pays",
+      "caption": "The total and due date update as you type."
+    },
+    {
+      "type": "heading",
+      "text": "Use the Interest Terms Your Shop Uses"
+    },
+    {
+      "type": "paragraph",
+      "text": "Set the rate per month or per year, choose simple or compound interest, and choose repayment all at the end, interest only, or monthly instalments. You can also set grace days and a late charge. Save these once in Girvi settings and they fill in on every new loan, where you can still change them."
+    },
+    {
+      "type": "paragraph",
+      "text": "In the same settings you type the gold and silver rates, your licence number, the text to print on receipts and the receipt language."
+    },
+    {
+      "type": "image",
+      "src": "/girvi_settings.webp",
+      "alt": "Girvi settings with metal rates, shop details and default loan terms",
+      "caption": "Rates, shop details and default terms in one place."
+    },
+    {
+      "type": "heading",
+      "text": "Take Payments and Close Loans"
+    },
+    {
+      "type": "paragraph",
+      "text": "Open a loan to see the principal left, interest due, charges and the amount to close today. Take a part payment and the app shows how much went to interest and how much to principal. You can also lend more on the same ornaments (except on instalment loans), add a charge, give a discount, or undo the last entry if it was typed wrongly."
+    },
+    {
+      "type": "image",
+      "src": "/girvi_detail.webp",
+      "alt": "A sample girvi with its balance, payment history and pledged item",
+      "caption": "One loan: balance, history, items and terms."
+    },
+    {
+      "type": "paragraph",
+      "text": "When the customer pays in full, use Close and release, and the girvi moves to the closed list."
+    },
+    {
+      "type": "heading",
+      "text": "Receipts and Due Dates"
+    },
+    {
+      "type": "paragraph",
+      "text": "Print a girvi receipt when the loan is made, and another for each payment or top-up, in Hindi or English. The screens are available in both languages too. Due and overdue loans have their own tabs, and you can have the shop reminded a set number of days before a due date."
+    },
+    {
+      "type": "heading",
+      "text": "How to Turn It On"
+    },
+    {
+      "type": "paragraph",
+      "text": "Girvi is part of the Pro and Enterprise plans and works in the web app. Open My Company, tick \"Use girvi (pledge loans)\", and set your rates and terms. Company admins get access; give other staff permission under Access Control."
+    },
+    {
+      "type": "blockquote",
+      "text": "Before you rely on it, enter a few loans from your own register and compare the amounts. Rules for part months and part payments differ from shop to shop."
+    },
+    {
+      "type": "paragraph",
+      "text": "Money lending and pawnbroking rules differ between states, so check the licence and interest limits that apply to you. To try the billing side first, create a free Orvine Invoice account, and upgrade to Pro when you want Girvi."
+    }
+  ]
+}

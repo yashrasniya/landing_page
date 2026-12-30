@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, X, ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import orvineLogo from "../assets/orvine_logo.svg";
 
 const plans = [
@@ -104,6 +105,13 @@ const plans = [
         "code": "ocr_purchase_invoice",
         "name": "OCR Purchase Invoice",
         "limits": {}
+      },
+      {
+        "code": "girvi",
+        "name": "Girvi (Pledge Loans)",
+        "limits": {},
+        "note": "Loans against ornaments, with interest, payments and receipts",
+        "link": "/blog/girvi-pledge-loan-management"
       }
     ],
     "is_current": false
@@ -165,6 +173,13 @@ const plans = [
         "code": "ocr_purchase_invoice",
         "name": "OCR Purchase Invoice",
         "limits": {}
+      },
+      {
+        "code": "girvi",
+        "name": "Girvi (Pledge Loans)",
+        "limits": {},
+        "note": "Loans against ornaments, with interest, payments and receipts",
+        "link": "/blog/girvi-pledge-loan-management"
       }
     ],
     "is_current": false
@@ -380,6 +395,16 @@ export default function PricingPage({ onBack }) {
                                                     <span style={{ fontSize: '15px', color: '#334155', fontWeight: 500, display: 'block' }}>
                                                         {feature.name}
                                                     </span>
+                                                    {feature.note && (
+                                                        <span style={{ fontSize: '13px', color: '#64748b', marginTop: '2px', display: 'block' }}>
+                                                            {feature.note}
+                                                        </span>
+                                                    )}
+                                                    {feature.link && (
+                                                        <Link to={feature.link} style={{ fontSize: '13px', fontWeight: 600, color: '#4f46e5', textDecoration: 'none' }}>
+                                                            How it works →
+                                                        </Link>
+                                                    )}
                                                     {Object.keys(feature.limits).length > 0 && (
                                                         <span style={{ fontSize: '13px', color: '#64748b', marginTop: '2px', display: 'block' }}>
                                                             {formatLimit(feature.limits, feature.code)}
