@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom';
 import React, { useRef, useEffect, useState } from 'react';
 import {
     FileText, Package, Receipt, ScanLine, MessageCircle,
-    Share2, Palette, BarChart3, Download, Code2,
+    Share2, Palette, BarChart3, Download, Code2, Gem,
 } from 'lucide-react';
 import PublicMenu from '../comonant/PublicMenu';
 import { CONTACT, HAS_CONTACT } from '../contact';
@@ -149,6 +150,31 @@ const FEATURES = [
         ),
         flip: false,
     },
+    {
+        id: 'girvi',
+        title: 'Girvi: Pledge Loans Against Ornaments',
+        subtitle: 'For jewellers, on Pro and Enterprise',
+        description:
+            'Keep your girvi register beside your bills. Record the customer and the ornaments, set the interest your shop charges, and see what is owed on every loan today.',
+        bullets: [
+            'Items with gross weight, net weight and photos',
+            'Simple or compound interest, worked out for you',
+            'Part payments, top-ups and closing with release',
+            'Girvi receipts in Hindi or English',
+        ],
+        img: '/girvi_list.webp',
+        imgAlt: 'Girvi list showing each pledge loan, the amount to close today and the next due date (sample data)',
+        link: { to: '/blog/girvi-pledge-loan-management', label: 'See how Girvi works' },
+        accent: '#6d1424',
+        accentLight: '#fbf3e4',
+        icon: (
+            <svg viewBox="0 0 40 40" fill="none" width="36" height="36">
+                <rect width="40" height="40" rx="10" fill="#6d1424" opacity=".12" />
+                <path d="M14 12h12l5 7-11 11L9 19l5-7zM9 19h22M16 19l4 11 4-11-4-7-4 7z" stroke="#6d1424" strokeWidth="1.6" strokeLinejoin="round" />
+            </svg>
+        ),
+        flip: true,
+    },
 ];
 
 /* ─── Full capability catalogue (mirrors the plan features on /pricing) ─── */
@@ -190,6 +216,10 @@ const PLATFORM_FEATURES = [
         blurb: 'Pull invoices, ledgers and reports out in bulk the moment your accountant asks.',
     },
     {
+        code: 'girvi', name: 'Girvi', plan: 'Pro', Icon: Gem,
+        blurb: 'Manage pledge loans against gold and silver ornaments, with interest, payments and receipts.',
+    },
+    {
         code: 'api_access', name: 'API Access', plan: 'Enterprise', Icon: Code2,
         blurb: 'Wire Orvine Invoice into your own systems with a clean, documented REST API.',
     },
@@ -216,7 +246,7 @@ const HeroBadge = ({ style, children }) => (
 /* ─── Feature Section ─── */
 function FeatureSection({ feature }) {
     const [ref, visible] = useFadeIn();
-    const { title, subtitle, description, bullets, img, accent, accentLight, icon, flip } = feature;
+    const { title, subtitle, description, bullets, img, imgAlt, link, accent, accentLight, icon, flip } = feature;
 
     return (
         <section
@@ -271,6 +301,13 @@ function FeatureSection({ feature }) {
                             </li>
                         ))}
                     </ul>
+                    {link && (
+                        <Link to={link.to} style={{
+                            display: 'inline-block', marginTop: '28px', fontSize: '15px', fontWeight: 700,
+                            color: accent, textDecoration: 'none', padding: '12px 22px',
+                            border: `1px solid ${accent}55`, borderRadius: '12px',
+                        }}>{link.label} →</Link>
+                    )}
                 </div>
 
                 {/* Image */}
@@ -296,7 +333,7 @@ function FeatureSection({ feature }) {
                             e.currentTarget.style.boxShadow = `0 24px 64px ${accent}28`;
                         }}
                     >
-                        <img src={img} alt={title} style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
+                        <img src={img} alt={imgAlt || title} style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
                     </div>
                 </div>
             </div>
@@ -801,7 +838,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                     </div>
                     <p style={{ fontSize: '13px' }}>© {new Date().getFullYear()} <span style={{ fontFamily: "'JetBrains Mono', monospace" }}>Orvine Invoice</span>. All rights reserved.</p>
                     <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                        {['Templates', 'Inventory', 'Reports', 'Pricing', 'Login', 'Privacy', 'Terms', 'Blog', ...(HAS_CONTACT ? ['Contact'] : [])].map(item => (
+                        {['Templates', 'Inventory', 'Reports', 'Girvi', 'Pricing', 'Login', 'Privacy', 'Terms', 'Blog', ...(HAS_CONTACT ? ['Contact'] : [])].map(item => (
                             <span key={item} style={{ fontSize: '13px', cursor: 'pointer', transition: 'color 0.2s' }}
                                 onMouseEnter={e => e.currentTarget.style.color = 'white'}
                                 onMouseLeave={e => e.currentTarget.style.color = '#94a3b8'}
@@ -814,6 +851,7 @@ function LandingPage({ onViewPrivacy, onViewTerms, onViewBlog, onViewPricing, on
                                     else if (item === 'Login') window.location.href = 'https://invoice.orvine.in/app/login';
                                     else if (item === 'Templates') document.getElementById('template-builder')?.scrollIntoView({ behavior: 'smooth' });
                                     else if (item === 'Inventory') document.getElementById('inventory')?.scrollIntoView({ behavior: 'smooth' });
+                                    else if (item === 'Girvi') document.getElementById('girvi')?.scrollIntoView({ behavior: 'smooth' });
                                     else if (item === 'Reports') document.getElementById('reports')?.scrollIntoView({ behavior: 'smooth' });
                                 }}
                             >{item}</span>
