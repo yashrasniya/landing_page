@@ -39,6 +39,12 @@ export default function BlogPage({ view, selectedPostId, onBack, onNavigateToPos
 
     const activePost = BLOG_POSTS.find(p => p.id === selectedPostId);
 
+    // Posts with `href` are standalone static pages, outside the React router.
+    const openPost = post => (post.href ? window.location.assign(post.href) : onNavigateToPost(post.id));
+    useEffect(() => {
+        if (activePost?.href) window.location.replace(activePost.href);
+    }, [activePost]);
+
     return (
         <>
 {activePost ? (
@@ -205,7 +211,7 @@ export default function BlogPage({ view, selectedPostId, onBack, onNavigateToPos
                                 <h2 style={{ fontSize: '14px', fontWeight: 800, color: '#4f46e5', letterSpacing: '0.08em', margin: '0 0 16px' }}>START HERE</h2>
                                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
                                     {BLOG_POSTS.filter(p => p.pinned).slice(0, 3).map(post => (
-                                        <button key={post.id} onClick={() => onNavigateToPost(post.id)} style={{
+                                        <button key={post.id} onClick={() => openPost(post)} style={{
                                             textAlign: 'left', cursor: 'pointer', background: 'white',
                                             border: '1px solid #e2e8f0', borderLeft: `4px solid ${post.accent}`,
                                             borderRadius: '14px', padding: '18px 20px', fontFamily: 'inherit',
@@ -282,7 +288,7 @@ export default function BlogPage({ view, selectedPostId, onBack, onNavigateToPos
                                     <article 
                                         key={post.id}
                                         className="blog-card"
-                                        onClick={() => onNavigateToPost(post.id)}
+                                        onClick={() => openPost(post)}
                                         style={{
                                             background: 'white', borderRadius: '20px',
                                             border: '1px solid #f1f5f9', overflow: 'hidden',
@@ -318,7 +324,7 @@ export default function BlogPage({ view, selectedPostId, onBack, onNavigateToPos
                                                 <span>{post.readTime}</span>
                                             </div>
                                             <h3 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', lineHeight: 1.4, marginBottom: '10px' }}>
-                                                {post.title}
+                                                <a href={post.href || `/blog/${post.id}`} onClick={e => e.preventDefault()} style={{ color: 'inherit', textDecoration: 'none' }}>{post.title}</a>
                                             </h3>
                                             <p style={{ fontSize: '15px', color: '#64748b', lineHeight: 1.6, marginBottom: '24px', flex: 1 }}>
                                                 {post.subtitle}
