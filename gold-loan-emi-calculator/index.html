@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Loan EMI Calculator (Girvi Interest Calculator) | Orvine</title>
+  <meta name="description" content="Free gold loan and girvi calculator. Enter gold weight or value and your interest rate to see monthly EMI, total interest and a month-by-month schedule.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://invoice.orvine.in/gold-loan-emi-calculator/">
+  <link rel="alternate" hreflang="en-IN" href="https://invoice.orvine.in/gold-loan-emi-calculator/">
+  <link rel="alternate" hreflang="hi-IN" href="https://invoice.orvine.in/gold-loan-emi-calculator/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://invoice.orvine.in/gold-loan-emi-calculator/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gold Loan EMI Calculator (Girvi Interest Calculator) | Orvine">
+  <meta property="og:description" content="Free gold loan and girvi calculator. Enter gold weight or value and your interest rate to see monthly EMI, total interest and a month-by-month schedule.">
+  <meta property="og:url" content="https://invoice.orvine.in/gold-loan-emi-calculator/">
+  <meta property="og:image" content="https://invoice.orvine.in/og_image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Gold Loan EMI & Girvi Interest Calculator", "url": "https://invoice.orvine.in/gold-loan-emi-calculator/", "description": "Free gold loan and girvi calculator. Enter gold weight or value and your interest rate to see monthly EMI, total interest and a month-by-month schedule.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@type": "BlogPosting", "headline": "Gold Loan EMI Calculator (Girvi Interest Calculator)", "description": "Free gold loan and girvi calculator. Enter gold weight or value and your interest rate to see monthly EMI, total interest and a month-by-month schedule.", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://invoice.orvine.in/gold-loan-emi-calculator/", "author": {"@type": "Organization", "name": "Orvine Team"}, "publisher": {"@type": "Organization", "name": "Orvine Invoice", "url": "https://invoice.orvine.in/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://invoice.orvine.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://invoice.orvine.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "Gold Loan EMI Calculator", "item": "https://invoice.orvine.in/gold-loan-emi-calculator/"}]}]}</script>
+  <script type="module" src="/gold-loan-emi-calculator/calculator.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap">
+    <a class="logo" href="/">Orvine Invoice</a>
+    <nav><a class="lang" href="/gold-loan-emi-calculator/hi/" hreflang="hi-IN" lang="hi">हिन्दी</a><a href="/blog">Blog</a><a href="/pricing">Pricing</a><a href="https://invoice.orvine.in/app/login" rel="nofollow">Log In</a></nav>
+  </div></header>
+
+  <main class="wrap">
+    <p class="crumbs"><a href="/">Home</a> › <a href="/blog">Blog</a> › Gold Loan EMI Calculator</p>
+    <h1>Gold Loan EMI Calculator (Girvi Interest Calculator)</h1>
+    <p class="lead">Enter your gold’s weight or approximate value, set the interest rate and time, and see your monthly EMI, total interest and repayment schedule. Free, no sign-up.</p>
+
+    <noscript><p class="warning">Turn on JavaScript to use the calculator. The formulas are explained below.</p></noscript>
+
+    <form id="calc" class="calc">
+      <div class="panel">
+        <fieldset>
+          <legend>Value of the pledged item</legend>
+          <div class="choices">
+            <label><input type="radio" name="valueMode" value="value" checked>I know the value</label>
+            <label><input type="radio" name="valueMode" value="weight">Work it out from weight</label>
+          </div>
+        </fieldset>
+
+        <div id="byValue" class="field">
+          <label class="label" for="itemValue">Approximate value (₹)</label>
+          <input type="number" id="itemValue" min="0" step="1000" value="100000" inputmode="numeric">
+          <input type="range" data-for="itemValue" min="5000" max="2000000" step="5000" value="100000" aria-label="Value slider">
+        </div>
+
+        <div id="byWeight" hidden>
+          <div class="field pair">
+            <div><label class="label" for="weight">Net weight (grams)</label>
+              <input type="number" id="weight" min="0" step="0.1" value="10" inputmode="decimal"></div>
+            <div><label class="label" for="purity">Purity</label>
+              <select id="purity"><option value="24">24K (999)</option><option value="22" selected>22K (916)</option><option value="18">18K (750)</option><option value="14">14K (585)</option></select></div>
+          </div>
+          <div class="field">
+            <label class="label" for="ratePerGram">Today’s 24K gold rate per gram (₹)</label>
+            <input type="number" id="ratePerGram" min="0" step="100" inputmode="numeric" placeholder="Type today’s rate">
+            <p class="hint">Gold rates change daily, so type the rate your jeweller or lender quotes.</p>
+          </div>
+        </div>
+        <p class="hint field">Item value: <strong id="valueOut">₹1,00,000</strong></p>
+
+        <div class="field">
+          <label class="label" for="ltv">Loan as % of value</label>
+          <input type="number" id="ltv" min="1" max="100" value="75" inputmode="numeric">
+          <input type="range" data-for="ltv" min="10" max="100" value="75" aria-label="Loan percentage slider">
+          <p class="hint">Loan amount: <strong id="principalOut">₹75,000</strong></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="rate">Interest rate</label>
+          <div class="pair">
+            <input type="number" id="rate" min="0" step="0.05" value="1.5" inputmode="decimal">
+            <select id="rateUnit" aria-label="Rate period"><option value="month">% per month</option><option value="year">% per year</option></select>
+          </div>
+          <p class="hint" id="rateHint">₹1.5 per ₹100 a month = 18% a year</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="months">Time (months)</label>
+          <input type="number" id="months" min="1" max="120" value="12" inputmode="numeric">
+          <input type="range" data-for="months" min="1" max="36" value="12" aria-label="Months slider">
+        </div>
+
+        <fieldset>
+          <legend>How you will repay</legend>
+          <div class="choices">
+            <label><input type="radio" name="mode" value="emi" checked>Monthly EMI</label>
+            <label><input type="radio" name="mode" value="interest">Interest monthly</label>
+            <label><input type="radio" name="mode" value="bullet">All at the end</label>
+          </div>
+          <label class="check" id="compoundRow" hidden><input type="checkbox" id="compound">Compound the interest every year</label>
+        </fieldset>
+      </div>
+
+      <div class="panel output">
+        <p id="empty" hidden>Enter the item value (or weight and gold rate) to see your payments.</p>
+        <div id="results" aria-live="polite">
+          <div class="label" id="headLabel">Monthly EMI</div>
+          <div class="figure" id="headValue">₹6,876</div>
+          <div class="hint" id="headNote">for 12 months</div>
+          <dl>
+            <dt>Total interest</dt><dd id="interestOut">₹7,512</dd>
+            <dt>Total you pay</dt><dd id="totalOut">₹82,512</dd>
+          </dl>
+          <div class="bar" id="bar" role="img" style="--share: 90.9%"></div>
+          <div class="key"><span>Loan</span><span>Interest</span></div>
+          <p class="warning" id="warning" hidden></p>
+          <details>
+            <summary>Month-by-month schedule</summary>
+            <div class="scroll"><table>
+              <thead><tr><th>Month</th><th>Pay</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table></div>
+          </details>
+        </div>
+      </div>
+    </form>
+
+    <article class="article">
+      <h2>How gold loan EMI is calculated</h2>
+      <p>An EMI is the same payment every month. Each one covers that month’s interest first and the rest reduces the principal:</p>
+      <p><strong>EMI = P × r × (1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)</strong></p>
+      <p>P is the loan amount, r is the monthly rate as a decimal (1.5% is 0.015) and n is the number of months.</p>
+
+      <h2>EMI, monthly interest or all at the end?</h2>
+      <p>Here is ₹1,00,000 borrowed for 12 months at 1.5% a month (18% a year):</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Repayment</th><th>Each month</th><th>Last month</th><th>Total interest</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly EMI</td><td>₹9,168</td><td>₹9,168</td><td>₹10,016</td></tr>
+          <tr><td>Interest monthly</td><td>₹1,500</td><td>₹1,01,500</td><td>₹18,000</td></tr>
+          <tr><td>All at the end</td><td>₹0</td><td>₹1,18,000</td><td>₹18,000</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Girvi interest: ₹ per ₹100 per month</h2>
+      <p>Many jewellers and pawnbrokers quote girvi interest as rupees per ₹100 each month. This is the same as percent per month.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Per ₹100 a month</th><th>Per year</th><th>Monthly interest on ₹10,000</th></tr></thead>
+        <tbody>
+          <tr><td>₹1</td><td>12%</td><td>₹100</td></tr>
+          <tr><td>₹1.50</td><td>18%</td><td>₹150</td></tr>
+          <tr><td>₹2</td><td>24%</td><td>₹200</td></tr>
+          <tr><td>₹3</td><td>36%</td><td>₹300</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>RBI limits on loans against gold</h2>
+      <p>Under the RBI’s <a href="https://rbi.org.in/scripts/NotificationUser.aspx?Mode=0&amp;Id=12859" rel="noopener">Lending Against Gold and Silver Collateral Directions, 2025</a>, regulated lenders such as banks and NBFCs may lend for personal use up to 85% of the value for loans up to ₹2.5 lakh, 80% above that up to ₹5 lakh and 75% above ₹5 lakh. Pay-at-the-end loans for personal use are limited to 12 months.</p>
+      <p>Private moneylending and pawnbroking are governed by state laws, which can cap interest and require a licence. Check the rules in your state.</p>
+
+      <section lang="hi">
+        <h2>गिरवी ब्याज कैलकुलेटर</h2>
+        <p>सोने की कीमत या वज़न डालें, ब्याज दर और महीने चुनें, और जानें कि हर महीने कितना देना होगा। “₹2 सैकड़ा” का मतलब है हर महीने हर ₹100 पर ₹2 ब्याज, यानी साल का 24% साधारण ब्याज। ₹50,000 पर यह ₹1,000 महीना होता है।</p>
+        <p><a href="/gold-loan-emi-calculator/hi/">पूरा कैलकुलेटर हिन्दी में खोलें</a></p>
+      </section>
+
+      <h2>Common questions</h2>
+      <h3>How is gold loan EMI calculated?</h3>
+      <p>EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1). P is the loan amount, r is the monthly interest rate (yearly rate ÷ 12 ÷ 100) and n is the number of months. On ₹1,00,000 at 12% a year for 12 months, the EMI is about ₹8,885.</p>
+      <h3>What does ₹2 per ₹100 per month interest mean?</h3>
+      <p>It is 2% a month, or 24% a year on simple interest. On ₹50,000 the interest is ₹1,000 every month until you repay the principal.</p>
+      <h3>How much loan can I get against gold?</h3>
+      <p>For personal-use loans from banks and NBFCs, the RBI limits are 85% of the gold value up to ₹2.5 lakh, 80% above ₹2.5 lakh up to ₹5 lakh, and 75% above ₹5 lakh. A lender may offer less. For pay-at-the-end loans the interest due at maturity counts towards the limit.</p>
+      <h3>Is EMI or paying interest monthly cheaper?</h3>
+      <p>EMI usually costs less in total at the same rate, because you repay principal every month and interest is charged on a smaller balance. Interest-only keeps the monthly payment low but the full principal is due at the end.</p>
+      <h3>Does this calculator give the exact amount my lender will charge?</h3>
+      <p>No. It is an estimate. Lenders value gold differently, may deduct stone weight, charge processing or late fees, and count part months in their own way. Ask for the written terms before you pledge anything.</p>
+
+      <div class="cta">
+        <h2>Lend against gold? Keep your girvi register online</h2>
+        <p>Orvine Invoice records ornaments, works out interest, takes part payments and prints receipts. Available on Pro and Enterprise plans.</p>
+        <a href="/blog/girvi-pledge-loan-management">See how Girvi works</a>
+      </div>
+    </article>
+  </main>
+
+  <footer><div class="wrap">Estimates only, not a loan offer or financial advice. Published by Orvine Team, 30 December 2026. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
+</body>
+</html>
