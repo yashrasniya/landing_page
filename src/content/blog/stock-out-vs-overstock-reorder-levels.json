@@ -1,0 +1,93 @@
+{
+  "id": "stock-out-vs-overstock-reorder-levels",
+  "title": "Stock-Out vs Overstock: Simple Reorder Levels for a Small Shop",
+  "subtitle": "A few lines of arithmetic that tell you when to reorder, before the shelf is empty or the storeroom is full.",
+  "metaTitle": "Reorder Levels for Small Shops: Stock-Out vs Overstock",
+  "metaDescription": "How a small shop can set simple reorder levels using daily sales, supplier delivery time and a safety buffer, to avoid stock-outs without piling up stock.",
+  "keywords": "reorder level, stock out, overstock, safety stock, small shop inventory",
+  "author": "Orvine Team",
+  "date": "January 1, 2027",
+  "category": "Inventory",
+  "readTime": "4 min read",
+  "accent": "#0891b2",
+  "accentLight": "#ecfeff",
+  "reviewed": false,
+  "content": [
+    {
+      "type": "paragraph",
+      "text": "A customer asks for something you normally keep, and the shelf is empty. Meanwhile, at the back of the shop, three cartons of something else have been gathering dust for months. Both are stock problems, and many shops have both at once. The fix is not complicated software or forecasting. It is knowing, for each important item, the quantity at which you should order again."
+    },
+    {
+      "type": "heading",
+      "text": "What Each Mistake Costs"
+    },
+    {
+      "type": "paragraph",
+      "text": "A stock-out loses you the sale in front of you. If it happens often, it can also lose you the customer, who finds another shop that has the item and may keep going there. The cost is easy to miss because a sale that never happened does not show up in your books."
+    },
+    {
+      "type": "paragraph",
+      "text": "Overstock is quieter. Money spent on goods that sit unsold cannot be used for rent, wages or faster-moving items. Stock also takes up space, and it can get damaged, expire or go out of fashion, until you have to discount it to clear it."
+    },
+    {
+      "type": "heading",
+      "text": "The Reorder Level"
+    },
+    {
+      "type": "paragraph",
+      "text": "A reorder level is a number written against an item. When the quantity in hand falls to that number, you place an order. You need three things to work it out: how many you sell on a normal day, how many days your supplier takes to deliver after you order, and a small extra quantity for surprises, often called safety stock."
+    },
+    {
+      "type": "blockquote",
+      "text": "Reorder level = (average daily sales × delivery days) + safety stock"
+    },
+    {
+      "type": "paragraph",
+      "text": "Here is an illustration. Suppose you sell about 6 packets of a product a day and your supplier takes 4 days to deliver. You will sell around 24 packets while you wait. If you keep 12 extra packets as a buffer, which is two days of sales, your reorder level is 36. When you are down to 36, you order."
+    },
+    {
+      "type": "heading",
+      "text": "How to Choose the Safety Buffer"
+    },
+    {
+      "type": "paragraph",
+      "text": "Start with a few days of sales and adjust from experience. Keep a bigger buffer if your supplier is often late, if demand jumps around, or if running out would really hurt. Keep a smaller one for items that are expensive, perishable, slow to sell or easy to get at short notice."
+    },
+    {
+      "type": "heading",
+      "text": "Decide How Much to Order"
+    },
+    {
+      "type": "paragraph",
+      "text": "The reorder level tells you when to order, not how much. A simple rule is to order enough to cover a fixed period, such as two or four weeks of sales. In the example above, two weeks is about 84 packets. Round it to your supplier's pack size. A bulk discount is only worth taking if you can expect to sell the goods in reasonable time."
+    },
+    {
+      "type": "heading",
+      "text": "Start With the Items That Matter"
+    },
+    {
+      "type": "paragraph",
+      "text": "You do not need a reorder level for everything on day one. Pick the items that sell most often and the ones that bring in the most profit. Set levels for those first. Slow or occasional items can be checked once a month, or ordered only when a customer asks."
+    },
+    {
+      "type": "heading",
+      "text": "Keep the Numbers Honest"
+    },
+    {
+      "type": "paragraph",
+      "text": "A reorder level is only as good as the stock figure you compare it with. Record purchases when goods arrive and sales when they leave. Count your important items by hand at regular intervals and correct the record when it differs from the shelf. Damage, returns, theft and entry mistakes all create gaps."
+    },
+    {
+      "type": "heading",
+      "text": "Review Before the Season Changes"
+    },
+    {
+      "type": "paragraph",
+      "text": "Daily sales are not fixed. Festivals, weather, school openings or a new shop nearby can change them. Look at your levels every month or so, and before any busy period. Raise them for items that are picking up and lower them for items that have slowed. If something has not sold for a long while, stop reordering it and plan how to clear what is left."
+    },
+    {
+      "type": "paragraph",
+      "text": "To keep your stock, purchases and GST invoices in one place, you can create a free Orvine Invoice account, which includes 50 invoices a month."
+    }
+  ]
+}
